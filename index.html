@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileFairy — files & secrets, whisked across</title>
+    <meta name="description" content="FileFairy whisks files, text, Wi-Fi passwords and credentials from your Solana Seeker to any device — received in a plain web browser, nothing to install. Wallet-verified, private, peer-to-peer.">
+    <meta property="og:title" content="FileFairy">
+    <meta property="og:description" content="Files & secrets, whisked across. Send to any device — no app on the other end.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aardappvark.github.io/filefairy-legal/">
+    <link rel="icon" href="favicon.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-1: #171331;
+            --bg-2: #0C0918;
+            --accent-1: #7C5CFF;
+            --accent-2: #9d7bff;
+            --gold: #FFD479;
+            --text: #ffffff;
+            --text-muted: rgba(255,255,255,0.7);
+            --text-dim: rgba(255,255,255,0.5);
+            --border: rgba(255,255,255,0.1);
+            --card: rgba(255,255,255,0.05);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+        .hero { text-align: center; padding: 48px 0 32px; }
+        .logo { font-size: 80px; line-height: 1; margin-bottom: 16px; }
+        .hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+        .hero .subtitle { color: var(--text-muted); font-size: 18px; margin-bottom: 8px; }
+        .hero .tagline { color: var(--accent-1); font-size: 16px; font-style: italic; margin-bottom: 32px; }
+        .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+            color: white; text-decoration: none; border-radius: 10px;
+            font-weight: 600; font-size: 15px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124, 92, 255, 0.4); }
+        .btn-secondary { background: var(--card); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.08); box-shadow: none; }
+        .version-tag {
+            display: inline-block; margin-top: 16px; padding: 4px 12px;
+            background: rgba(124,92,255,0.15); color: var(--accent-1);
+            border-radius: 999px; font-size: 13px; font-weight: 600;
+        }
+        .agreement-line { margin-top: 16px; color: var(--text-muted); font-size: 13px; }
+        .agreement-line a { color: var(--accent-1); text-decoration: underline; }
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px; margin-top: 20px;
+        }
+        .legal-card {
+            display: block; padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px; color: var(--text); text-decoration: none;
+            transition: transform 0.15s, border-color 0.15s, background 0.15s;
+        }
+        .legal-card:hover { transform: translateY(-2px); border-color: var(--accent-1); background: rgba(124,92,255,0.08); }
+        .legal-card .icon { font-size: 28px; margin-bottom: 10px; }
+        .legal-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+        .legal-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+        section {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 32px; margin: 32px 0; backdrop-filter: blur(8px);
+        }
+        h2 { font-size: 24px; margin-bottom: 16px; color: var(--text); }
+        p { color: var(--text-muted); margin-bottom: 16px; }
+        p:last-child { margin-bottom: 0; }
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px; margin-top: 16px;
+        }
+        .feature { padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; }
+        .feature .icon { font-size: 32px; margin-bottom: 12px; }
+        .feature h3 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
+        .feature p { font-size: 14px; color: var(--text-muted); margin: 0; }
+        ol { padding-left: 24px; color: var(--text-muted); }
+        ol li { margin: 8px 0; }
+        code { background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 4px; font-size: 13px; color: #d7ccff; }
+        .developer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+        .dev-item { padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; }
+        .dev-item .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 6px; }
+        .dev-item a, .dev-item .value { color: var(--text); font-size: 14px; text-decoration: none; word-break: break-word; }
+        .dev-item a:hover { color: var(--accent-1); text-decoration: underline; }
+        .legal-footer { margin-top: 48px; padding: 32px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+        .legal-footer h3 { font-size: 16px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+        .legal-links { display: flex; justify-content: center; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 24px; }
+        .legal-links a { color: var(--accent-1); text-decoration: none; font-size: 14px; }
+        .legal-links a:hover { text-decoration: underline; }
+        .copyright { color: var(--text-dim); font-size: 13px; }
+        @media (max-width: 600px) { .hero h1 { font-size: 32px; } section { padding: 24px; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+
+        <div class="hero">
+            <div class="logo">🧚</div>
+            <h1>FileFairy</h1>
+            <p class="subtitle">Send files &amp; secrets from your Seeker to any device — received in a browser, nothing to install.</p>
+            <p class="tagline">Files &amp; secrets, whisked across.</p>
+            <div class="cta-row">
+                <a class="btn" href="FileFairy.apk" download>
+                    ⬇️ Download APK (Android)
+                </a>
+                <a class="btn btn-secondary" href="https://filefairy.vercel.app" target="_blank" rel="noopener">
+                    Open the web receiver
+                </a>
+            </div>
+            <div class="version-tag">Latest: v0.1.0</div>
+            <p class="agreement-line">
+                By downloading or using this app, you agree to our
+                <a href="terms.html">Terms of Service</a>
+                and
+                <a href="privacy.html">Privacy Policy</a>.
+            </p>
+        </div>
+
+        <section>
+            <h2>What it does</h2>
+            <p>
+                FileFairy whisks files, text, Wi-Fi passwords and login credentials from your
+                Solana Seeker to any other device — Mac, iPhone, Android or PC — which receives them
+                in a plain web browser with nothing to install. The sender proves its identity with a
+                wallet signature (Seed Vault), and transfers run directly device-to-device, so the
+                server only helps the two devices find each other and never sees your files.
+            </p>
+        </section>
+
+        <section>
+            <h2>Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="icon">📤</div>
+                    <h3>Send anything</h3>
+                    <p>Files, text, Wi-Fi networks and login credentials — one item or a whole queue.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🌐</div>
+                    <h3>Any receiver</h3>
+                    <p>Mac, iPhone, Android or PC opens a link or scans a QR. No app to install.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🔐</div>
+                    <h3>Wallet-verified</h3>
+                    <p>The sender proves its identity with a Seed Vault signature; trusted devices join your Fairy Ring.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🤫</div>
+                    <h3>Private by design</h3>
+                    <p>Transfers go directly device-to-device. The server never sees your files.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🧩</div>
+                    <h3>Safety word-check</h3>
+                    <p>A four-word check on both screens guards every transfer against interception.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">✨</div>
+                    <h3>Free, SGT or Pro</h3>
+                    <p>Start free; unlock larger and unlimited transfers with your Seeker Genesis Token or Pro.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Install</h2>
+            <p>Two ways to install the sender on your Seeker (the receiving device needs nothing):</p>
+            <ol>
+                <li>
+                    <strong>Solana dApp Store</strong> (recommended) — search for
+                    <em>FileFairy</em> on your Seeker, then tap Install.
+                </li>
+                <li>
+                    <strong>Direct APK download</strong> — tap the
+                    <a href="FileFairy.apk" download>Download APK</a>
+                    button at the top of this page. Open the downloaded file to install. You may
+                    need to allow installs from this source under
+                    <code>Settings → Apps → Special access → Install unknown apps</code>.
+                </li>
+            </ol>
+            <p>To receive, the other device just opens <code>https://filefairy.vercel.app</code> and enters the code (or scans the QR).</p>
+        </section>
+
+        <section id="legal">
+            <h2>Legal &amp; Compliance</h2>
+            <p>
+                The full text of every legal document below is available in
+                <strong>28 languages</strong> on a single dedicated page each, with a
+                language picker at the top. The English version is the legally binding
+                source of truth; other languages are provided as machine-quality
+                translations for accessibility.
+            </p>
+            <div class="legal-grid">
+                <a class="legal-card" href="terms.html">
+                    <div class="icon">📜</div>
+                    <h3>Terms of Service / EULA</h3>
+                    <p>The end-user legal agreement governing your use of FileFairy. Acceptance, licence grant, geographic restrictions, pricing, liability, dispute resolution. Required reading before use.</p>
+                </a>
+                <a class="legal-card" href="privacy.html">
+                    <div class="icon">🔒</div>
+                    <h3>Privacy Policy</h3>
+                    <p>What we collect (almost nothing — transfers are peer-to-peer), what we don't, how we use it, your rights under GDPR / CCPA, contact for data requests.</p>
+                </a>
+                <a class="legal-card" href="copyright.html">
+                    <div class="icon">©</div>
+                    <h3>Copyright Notice</h3>
+                    <p>Ownership, protected materials, permitted use, restrictions, third-party components, DMCA takedown procedure, contact.</p>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Developer</h2>
+            <p>
+                FileFairy is built and maintained by AardAppvark, an independent
+                developer focused on tools that make Solana Seeker easier to use day-to-day.
+            </p>
+            <div class="developer-grid">
+                <div class="dev-item">
+                    <div class="label">Contact</div>
+                    <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a>
+                </div>
+                <div class="dev-item">
+                    <div class="label">Support</div>
+                    <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a>
+                </div>
+                <div class="dev-item">
+                    <div class="label">Web receiver</div>
+                    <a href="https://filefairy.vercel.app" target="_blank" rel="noopener">
+                        filefairy.vercel.app
+                    </a>
+                </div>
+                <div class="dev-item">
+                    <div class="label">Built for</div>
+                    <span class="value">Solana Seeker</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="legal-footer">
+            <h3>Legal &amp; Compliance</h3>
+            <div class="legal-links">
+                <a href="terms.html">Terms of Service / EULA</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="copyright.html">Copyright Notice</a>
+            </div>
+            <p class="copyright">
+                &copy; 2026 MidMightBit Games (Australia). FileFairy is an independent application not
+                affiliated with Solana Mobile, Inc. or the Solana Foundation.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
