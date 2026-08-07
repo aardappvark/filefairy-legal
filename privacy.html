@@ -53,7 +53,7 @@
 
 <!-- ============== ENGLISH (source / legally binding) ============== -->
 <article id="en" lang="en">
-    <div class="header"><h1>Privacy Policy</h1><p class="meta">Effective Date: July 13, 2026 | Last Updated: July 13, 2026</p></div>
+    <div class="header"><h1>Privacy Policy</h1><p class="meta">Effective Date: July 13, 2026 | Last Updated: August 7, 2026</p></div>
     <h2>1. Introduction</h2>
     <p>FileFairy ("we," "our," "us," or the "Company") is committed to protecting the privacy and security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application ("App") and related services.</p>
     <h3>Our Core Privacy Principles</h3>
@@ -68,13 +68,11 @@
     <h3>2.1 Information You Provide Directly</h3>
     <ul>
         <li><strong>Wallet Address:</strong> Your Solana wallet public address when you connect your wallet. Used for payment verification and transaction processing.</li>
-        <li><strong>Consent Records:</strong> Timestamp of your acceptance of Terms of Service, stored locally for legal compliance.</li>
     </ul>
     <h3>2.2 Information Collected Automatically</h3>
     <ul>
-        <li><strong>Location Data (for Sanctions Compliance):</strong> Approximate geographic location determined via GPS/network location (if permitted), SIM card country, network carrier country, or device locale. Used solely to verify you are not in a blocked jurisdiction. <strong>Not stored after verification</strong> — only the result (allowed/blocked) is retained.</li>
         <li><strong>Transfer content (never collected):</strong> The files, text, Wi-Fi details and credentials you send travel <strong>directly device-to-device</strong> (peer-to-peer) and are <strong>not</strong> uploaded to, stored by, or visible to us. The coordinating server relays only connection-setup messages, never your content.</li>
-        <li><strong>App preferences (Local Only):</strong> Your tier status, trusted-device list (the "Fairy Ring") and settings are stored locally on your device and are not transmitted externally.</li>
+        <li><strong>App preferences (Local Only):</strong> Your tier status, trusted-device list (the "Fairy Ring") and settings are stored locally on your device and are not transmitted externally, except that the tier/entitlement record participates in Android Backup if you have it enabled (see Section 6).</li>
         <li><strong>Anonymous usage analytics:</strong> When an event occurs (e.g. the app is opened, a wallet is connected, a transfer completes) we send the <em>event name only</em> to our analytics endpoint. Our edge provider derives an approximate <strong>country/city from the network request and we never log or store your IP address</strong>. We keep only an aggregate count per event, city and day. There is no user ID, device ID, wallet address, or fingerprint — individual users cannot be identified or singled out. Verifiable live at <a href="https://filefairy-analytics.aardappvark.workers.dev/public-stats">the public stats endpoint</a>.</li>
     </ul>
     <h3>2.3 Information We DO NOT Collect</h3>
@@ -91,7 +89,6 @@
     <table>
         <tr><th>Data Type</th><th>Purpose</th><th>Legal Basis</th></tr>
         <tr><td>Wallet Address</td><td>Device-identity verification and Pro payment</td><td>Contract performance</td></tr>
-        <tr><td>Location Data</td><td>Sanctions compliance</td><td>Legal obligation</td></tr>
         <tr><td>Tier Status</td><td>Grant access to Free / SGT / Pro features</td><td>Contract performance</td></tr>
         <tr><td>Anonymous event + edge-derived country/city</td><td>Aggregate product analytics (usage volume, reach)</td><td>Legitimate interest (GDPR Recital 26 — anonymous aggregate, no PII)</td></tr>
     </table>
@@ -104,28 +101,31 @@
         <li>Business transfers (with notification)</li>
     </ul>
     <h2>5. Third-Party Services</h2>
+    <p>Like any Internet service, each endpoint below technically observes the connecting device's IP address while serving a request; none of them receives your transferred content, and we log or store IP addresses nowhere.</p>
     <ul>
         <li><strong>Solana Blockchain:</strong> Payment processing for Pro (public transactions)</li>
+        <li><strong>Solana RPC providers:</strong> To verify Seeker Genesis Token status, submit payments, and restore purchases, the App sends your wallet's public address to Solana RPC providers: api.mainnet-beta.solana.com and, as a fallback, solana-rpc.publicnode.com (Allnodes). These providers receive your IP address and the public address. Private keys never leave your wallet.</li>
         <li><strong>Solana Mobile Wallet Adapter / Seed Vault:</strong> Secure wallet connection and device-identity signing</li>
-        <li><strong>FileFairy signaling server:</strong> Relays connection-setup messages so the two devices can connect directly. It does not receive or store your transferred content.</li>
-        <li><strong>STUN / TURN servers:</strong> Help two devices on different networks establish a direct connection (NAT traversal).</li>
-        <li><strong>Web receiver (filefairy.vercel.app):</strong> The static page the receiving device opens in its browser.</li>
-        <li><strong>Cloudflare (analytics edge + hosting):</strong> Receives anonymous event pings and derives an approximate country/city; it never receives your IP for storage, your content, or any identifier. Aggregate counts only.</li>
+        <li><strong>FileFairy signaling server (filefairy-signaling.onrender.com, hosted on Render):</strong> Relays connection-setup messages so the two devices can connect directly. It does not receive or store your transferred content.</li>
+        <li><strong>STUN servers (Google, stun.l.google.com):</strong> Help two devices on different networks establish a direct connection (NAT traversal); a STUN server learns your network address (that is its function) but nothing about your content. No TURN relay is currently configured.</li>
+        <li><strong>Web receiver (filefairy.vercel.app, hosted on Vercel):</strong> The static page the receiving device opens in its browser. To resume interrupted transfers, the receiver page stores the partially received file data locally in the receiving browser (IndexedDB) — never on our servers; it is deleted automatically when the transfer completes and is otherwise swept after 24 hours (capped at 4 GB total).</li>
+        <li><strong>Cloudflare (analytics edge + hosting):</strong> Receives anonymous event pings and derives an approximate country/city from the request. As with any web request Cloudflare's edge sees your IP address in transit, but it is not logged or stored by us and no identifier accompanies the event. Aggregate counts only.</li>
     </ul>
     <h2>6. Data Storage and Security</h2>
     <ul>
         <li>All App data is stored locally on your device</li>
         <li>Protected by Android's application sandboxing</li>
-        <li>Deleted when you uninstall the App</li>
+        <li>If Android Backup is enabled on your device, the App's tier/entitlement record (your wallet's public address and its SGT/Pro flags) is included in your device's encrypted Google backup, survives uninstalling the App, and may be restored when you reinstall or move to a new device. The wallet session token, daily-transfer counter and trusted-device list are always excluded from backup, and private keys never leave your wallet app. You can exclude the App from backup in Android Settings or delete the backup from your Google account.</li>
+        <li>All other local data is deleted when you uninstall the App</li>
         <li><strong>We do not operate servers that store your data</strong></li>
     </ul>
-    <h2>7. Geographic Restrictions</h2>
-    <p>The App is not available in 54 blocked jurisdictions including countries subject to comprehensive sanctions, significant restrictions, targeted sanctions, and FATF/AML high-risk designations. The complete list is provided in our <a href="terms.html">Terms of Service</a>.</p>
-    <p>Location is verified using multiple methods (GPS, SIM, network carrier, locale) at app launch and before each payment. If your location cannot be verified, access to the App will be restricted.</p>
+    <h2>7. Sanctions and Export Compliance</h2>
+    <p>You are responsible for ensuring that your use of the App complies with all sanctions and export-control laws that apply to you, as described in our <a href="terms.html">Terms of Service</a>. The App does <strong>not</strong> collect or verify your geographic location and does not perform in-app geo-blocking or location checks.</p>
+    <p>One permission nuance: on Android 12/12L (API 31–32) the operating system requires the Location permission before an app may start a local-only hotspot, so FileFairy's "hotspot rescue" feature may prompt for Location on those Android versions. The permission is required by that system API (startLocalOnlyHotspot) only — the App contains no location code and never reads, stores, or transmits your location. On Android 13+ the Nearby Devices permission is used instead.</p>
     <h2>8. Your Rights</h2>
     <ul>
-        <li><strong>Access:</strong> View all data via App Settings</li>
-        <li><strong>Deletion:</strong> Uninstall to delete all local data</li>
+        <li><strong>Access:</strong> Everything the App stores is held on your own device (and is listed in section 2 of this policy, published here). We operate no account and hold no server-side copy of your data, so there is nothing for us to disclose on request. The App does not include a data-export screen.</li>
+        <li><strong>Deletion:</strong> Uninstall to delete all local data from the device. If Android Backup is enabled, the App's backup entry (see Section 6) survives uninstall — delete it from your Google account (Google settings → Backup) to remove that too.</li>
         <li><strong>Opt-Out:</strong> Stop using the App</li>
     </ul>
     <p>GDPR, CCPA, and other regional rights are fully supported.</p>
@@ -138,7 +138,7 @@
     </ul>
     <div class="summary-box">
         <h3>Summary (Plain Language)</h3>
-        <p>We collect very little data — mainly your public wallet address for payments and your approximate location to check you're not in a sanctioned country. The only "analytics" is an anonymous count of events by country/city (no IP stored, no way to identify you), which you can inspect live yourself. The files and secrets you send never touch our servers — they go straight to the other device. Everything else stays on your phone. We don't show ads and we never sell your data. To delete everything, just uninstall the App.</p>
+        <p>We collect very little data — mainly your public wallet address for payments. The only "analytics" is an anonymous count of events by country/city (no IP stored, no way to identify you), which you can inspect live yourself. The files and secrets you send never touch our servers — they go straight to the other device. Everything else stays on your phone. We don't show ads and we never sell your data. To delete everything, just uninstall the App.</p>
     </div>
 </article>
 
@@ -149,17 +149,17 @@
     <p>تلخص هذه الوثيقة كيفية تعامل FileFairy مع بياناتك. للنص الكامل، راجع <a href="#en">القسم الإنجليزي أعلاه</a>.</p>
     <ol>
         <li><strong>المقدمة</strong> — نحن ملتزمون بحماية خصوصيتك. المبادئ: تقليل البيانات، المعالجة المحلية أولًا، الشفافية، تحليلات مجهولة فقط (بدون تنميط)، وتظل أنت المتحكم.</li>
-        <li><strong>المعلومات التي نجمعها</strong> — عنوان محفظة Solana (هوية الجهاز ودفع Pro)، موقع تقريبي للامتثال للعقوبات، الفئة/التفضيلات (محليًا فقط)، وأعداد استخدام مجمّعة مجهولة (اسم الحدث + دولة/مدينة تقريبية من الحافة، بلا IP وبلا معرّف). المحتوى المنقول لا يُجمع أبدًا — يمر مباشرةً بين الأجهزة.</li>
+        <li><strong>المعلومات التي نجمعها</strong> — عنوان محفظة Solana (هوية الجهاز ودفع Pro)، الفئة/التفضيلات (محليًا فقط)، وأعداد استخدام مجمّعة مجهولة (اسم الحدث + دولة/مدينة تقريبية من الحافة، بلا IP وبلا معرّف). المحتوى المنقول لا يُجمع أبدًا — يمر مباشرةً بين الأجهزة.</li>
         <li><strong>ما لا نجمعه</strong> — لا معرّفات شخصية، ولا معرّفات أجهزة، ولا مفاتيح خاصة، ولا تخزين لعناوين IP، ولا متتبعات إعلانية أو تنميط — التحليلات مجهولة ومجمّعة فقط.</li>
-        <li><strong>كيف نستخدم البيانات</strong> — التحقق من هوية الجهاز ودفع Pro، والامتثال للعقوبات، ومنح ميزات Free/SGT/Pro.</li>
+        <li><strong>كيف نستخدم البيانات</strong> — التحقق من هوية الجهاز ودفع Pro، ومنح ميزات Free/SGT/Pro.</li>
         <li><strong>المشاركة</strong> — لا نبيع بياناتك. الإفصاح المحدود فقط للمعاملات على البلوكتشين والمتطلبات القانونية.</li>
         <li><strong>الخدمات الخارجية</strong> — Solana Blockchain، وMobile Wallet Adapter/Seed Vault، وخادم إشارات FileFairy (إعداد الاتصال فقط — لا محتواك أبدًا)، وخوادم STUN/TURN، ومستقبِل الويب.</li>
         <li><strong>التخزين والأمان</strong> — جميع البيانات مخزنة محليًا على جهازك. لا نشغل خوادم تخزن بياناتك.</li>
-        <li><strong>القيود الجغرافية</strong> — التطبيق غير متوفر في 54 ولاية قضائية محظورة. يتم التحقق من الموقع عند التشغيل وقبل كل عملية دفع.</li>
-        <li><strong>حقوقك</strong> — وصول عبر إعدادات التطبيق، الحذف بإلغاء التثبيت، الانسحاب بإيقاف الاستخدام. حقوق GDPR و CCPA مدعومة بالكامل.</li>
+        <li><strong>العقوبات والامتثال للتصدير</strong> — أنت مسؤول عن الامتثال لقوانين العقوبات ومراقبة الصادرات المطبقة عليك. لا يجمع التطبيق موقعك ولا يتحقق منه.</li>
+        <li><strong>حقوقك</strong> — جميع البيانات تبقى على جهازك ولا نحتفظ بنسخة على خوادمنا، الحذف بإلغاء التثبيت، الانسحاب بإيقاف الاستخدام. حقوق GDPR و CCPA مدعومة بالكامل.</li>
         <li><strong>الاتصال</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>ملخص بسيط:</strong> نجمع بيانات قليلة جدًا — عنوان محفظتك للدفع وموقعك التقريبي للتحقق من العقوبات. كل شيء آخر يبقى على هاتفك. لا نتتبعك، لا نعرض إعلانات، ولا نبيع بياناتك أبدًا.</div>
+    <div class="summary-box"><strong>ملخص بسيط:</strong> نجمع بيانات قليلة جدًا — عنوان محفظتك للدفع. كل شيء آخر يبقى على هاتفك. لا نتتبعك، لا نعرض إعلانات، ولا نبيع بياناتك أبدًا.</div>
 </article>
 
 <!-- ============== CZECH ============== -->
@@ -169,17 +169,17 @@
     <p>Tento dokument shrnuje, jak FileFairy nakládá s vašimi údaji. Úplný text najdete v <a href="#en">anglické sekci výše</a>.</p>
     <ol>
         <li><strong>Úvod</strong> — Zavazujeme se chránit vaše soukromí. Zásady: minimalizace dat, primárně lokální zpracování, transparentnost, pouze anonymní analytika (žádné profilování) a kontrolu máte vy.</li>
-        <li><strong>Informace, které shromažďujeme</strong> — adresa peněženky Solana (identita zařízení a platba Pro), přibližná poloha pro dodržování sankcí, úroveň/předvolby (jen lokálně) a anonymní souhrnné počty použití (událost + přibližná země/město z edge, žádná IP, žádný identifikátor). Přenášený obsah se nikdy neshromažďuje — jde přímo mezi zařízeními.</li>
+        <li><strong>Informace, které shromažďujeme</strong> — adresa peněženky Solana (identita zařízení a platba Pro), úroveň/předvolby (jen lokálně) a anonymní souhrnné počty použití (událost + přibližná země/město z edge, žádná IP, žádný identifikátor). Přenášený obsah se nikdy neshromažďuje — jde přímo mezi zařízeními.</li>
         <li><strong>Co neshromažďujeme</strong> — žádné osobní identifikátory, ID zařízení, soukromé klíče, ukládání IP adres, reklamní sledovače ani profilování — analytika je pouze anonymní a souhrnná.</li>
-        <li><strong>Jak data používáme</strong> — ověření identity zařízení a platba Pro, dodržování sankcí a udělení funkcí Free/SGT/Pro.</li>
+        <li><strong>Jak data používáme</strong> — ověření identity zařízení a platba Pro a udělení funkcí Free/SGT/Pro.</li>
         <li><strong>Sdílení</strong> — nikdy neprodáváme vaše data. Omezené sdělování pouze pro blockchain transakce a právní požadavky.</li>
         <li><strong>Služby třetích stran</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, signalizační server FileFairy (pouze navázání spojení — nikdy váš obsah), servery STUN/TURN a webový přijímač.</li>
         <li><strong>Ukládání a zabezpečení</strong> — všechna data jsou uložena lokálně. Neprovozujeme servery uchovávající vaše data.</li>
-        <li><strong>Geografická omezení</strong> — aplikace není dostupná v 54 zablokovaných jurisdikcích. Poloha je ověřena při spuštění a před každou platbou.</li>
-        <li><strong>Vaše práva</strong> — přístup přes Nastavení aplikace, smazání odinstalací, odhlášení ukončením používání. Práva GDPR a CCPA plně podporována.</li>
+        <li><strong>Sankce a kontrola vývozu</strong> — Odpovídáte za dodržování sankcí a předpisů o kontrole vývozu, které se na vás vztahují. Aplikace neshromažďuje ani neověřuje vaši polohu.</li>
+        <li><strong>Vaše práva</strong> — všechna data zůstávají ve vašem zařízení, serverovou kopii nemáme, smazání odinstalací, odhlášení ukončením používání. Práva GDPR a CCPA plně podporována.</li>
         <li><strong>Kontakt</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Jednoduše:</strong> Shromažďujeme velmi málo dat — hlavně vaši veřejnou adresu peněženky pro platby a přibližnou polohu pro kontrolu sankcí. Vše ostatní zůstává ve vašem telefonu. Nesledujeme vás, nezobrazujeme reklamy a nikdy neprodáváme vaše data.</div>
+    <div class="summary-box"><strong>Jednoduše:</strong> Shromažďujeme velmi málo dat — hlavně vaši veřejnou adresu peněženky pro platby. Vše ostatní zůstává ve vašem telefonu. Nesledujeme vás, nezobrazujeme reklamy a nikdy neprodáváme vaše data.</div>
 </article>
 
 <!-- ============== GERMAN ============== -->
@@ -189,17 +189,17 @@
     <p>Dieses Dokument fasst zusammen, wie FileFairy mit Ihren Daten umgeht. Den vollständigen Text finden Sie im <a href="#en">englischen Abschnitt oben</a>.</p>
     <ol>
         <li><strong>Einführung</strong> — Wir schützen Ihre Privatsphäre. Grundsätze: Datenminimierung, lokal zuerst, Transparenz, nur anonyme Analysen (kein Profiling) — und Sie behalten die Kontrolle.</li>
-        <li><strong>Erhobene Informationen</strong> — Solana-Wallet-Adresse (Geräteidentität und Pro-Zahlung), ungefährer Standort zur Sanktionsprüfung, Stufe/Einstellungen (nur lokal) und anonyme aggregierte Nutzungszahlen (Ereignis + ungefähres Land/Stadt vom Edge, keine IP, keine Kennung). Übertragene Inhalte werden nie erfasst — sie gehen direkt zwischen Geräten.</li>
+        <li><strong>Erhobene Informationen</strong> — Solana-Wallet-Adresse (Geräteidentität und Pro-Zahlung), Stufe/Einstellungen (nur lokal) und anonyme aggregierte Nutzungszahlen (Ereignis + ungefähres Land/Stadt vom Edge, keine IP, keine Kennung). Übertragene Inhalte werden nie erfasst — sie gehen direkt zwischen Geräten.</li>
         <li><strong>Was wir nicht erheben</strong> — keine persönlichen Kennungen, keine Geräte-IDs, keine privaten Schlüssel, keine IP-Speicherung, keine Werbetracker oder Profiling — Analysen sind nur anonym und aggregiert.</li>
-        <li><strong>Datennutzung</strong> — Überprüfung der Geräteidentität und Pro-Zahlung, Sanktionsprüfung und Freischaltung von Free/SGT/Pro-Funktionen.</li>
+        <li><strong>Datennutzung</strong> — Überprüfung der Geräteidentität und Pro-Zahlung sowie Freischaltung von Free/SGT/Pro-Funktionen.</li>
         <li><strong>Weitergabe</strong> — Wir verkaufen Ihre Daten niemals. Eingeschränkte Offenlegung nur für Blockchain-Transaktionen und rechtliche Anforderungen.</li>
         <li><strong>Drittanbieterdienste</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairy-Signalserver (nur Verbindungsaufbau — nie Ihre Inhalte), STUN/TURN-Server und der Web-Empfänger.</li>
         <li><strong>Speicherung und Sicherheit</strong> — Alle Daten werden lokal gespeichert. Wir betreiben keine Server, die Ihre Daten speichern.</li>
-        <li><strong>Geografische Einschränkungen</strong> — Die App ist in 54 blockierten Jurisdiktionen nicht verfügbar. Standort wird beim Start und vor jeder Zahlung verifiziert.</li>
-        <li><strong>Ihre Rechte</strong> — Zugriff über App-Einstellungen, Löschen durch Deinstallation, Opt-Out durch Nichtnutzung. DSGVO/CCPA-Rechte vollständig unterstützt.</li>
+        <li><strong>Sanktionen und Exportkontrolle</strong> — Sie sind für die Einhaltung der für Sie geltenden Sanktions- und Exportkontrollgesetze verantwortlich. Die App erfasst oder überprüft Ihren Standort nicht.</li>
+        <li><strong>Ihre Rechte</strong> — alle Daten bleiben auf Ihrem Gerät, wir halten keine serverseitige Kopie, Löschen durch Deinstallation, Opt-Out durch Nichtnutzung. DSGVO/CCPA-Rechte vollständig unterstützt.</li>
         <li><strong>Kontakt</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Einfach gesagt:</strong> Wir erheben sehr wenig Daten — hauptsächlich Ihre öffentliche Wallet-Adresse für Zahlungen und Ihren ungefähren Standort zur Sanktionsprüfung. Alles andere bleibt auf Ihrem Telefon. Wir tracken Sie nicht, zeigen keine Werbung und verkaufen Ihre Daten nie.</div>
+    <div class="summary-box"><strong>Einfach gesagt:</strong> Wir erheben sehr wenig Daten — hauptsächlich Ihre öffentliche Wallet-Adresse für Zahlungen. Alles andere bleibt auf Ihrem Telefon. Wir tracken Sie nicht, zeigen keine Werbung und verkaufen Ihre Daten nie.</div>
 </article>
 
 <!-- ============== GREEK ============== -->
@@ -209,17 +209,17 @@
     <p>Αυτό το έγγραφο συνοψίζει πώς το FileFairy χειρίζεται τα δεδομένα σας. Για το πλήρες κείμενο, ανατρέξτε στην <a href="#en">αγγλική ενότητα παραπάνω</a>.</p>
     <ol>
         <li><strong>Εισαγωγή</strong> — Δεσμευόμαστε να προστατεύουμε το απόρρητό σας. Αρχές: ελαχιστοποίηση δεδομένων, τοπική επεξεργασία πρώτα, διαφάνεια, μόνο ανώνυμα αναλυτικά (χωρίς προφίλ) και εσείς ελέγχετε.</li>
-        <li><strong>Πληροφορίες που Συλλέγουμε</strong> — διεύθυνση πορτοφολιού Solana (ταυτότητα συσκευής και πληρωμή Pro), κατά προσέγγιση τοποθεσία για κυρώσεις, βαθμίδα/προτιμήσεις (μόνο τοπικά) και ανώνυμα συγκεντρωτικά πλήθη χρήσης (συμβάν + κατά προσέγγιση χώρα/πόλη από το edge, χωρίς IP, χωρίς αναγνωριστικό). Το μεταφερόμενο περιεχόμενο δεν συλλέγεται ποτέ — πάει απευθείας μεταξύ συσκευών.</li>
+        <li><strong>Πληροφορίες που Συλλέγουμε</strong> — διεύθυνση πορτοφολιού Solana (ταυτότητα συσκευής και πληρωμή Pro), βαθμίδα/προτιμήσεις (μόνο τοπικά) και ανώνυμα συγκεντρωτικά πλήθη χρήσης (συμβάν + κατά προσέγγιση χώρα/πόλη από το edge, χωρίς IP, χωρίς αναγνωριστικό). Το μεταφερόμενο περιεχόμενο δεν συλλέγεται ποτέ — πάει απευθείας μεταξύ συσκευών.</li>
         <li><strong>Τι ΔΕΝ Συλλέγουμε</strong> — κανένα προσωπικό αναγνωριστικό, ID συσκευής, ιδιωτικά κλειδιά, αποθήκευση IP, διαφημιστικοί ιχνηλάτες ή προφίλ — τα αναλυτικά είναι μόνο ανώνυμα και συγκεντρωτικά.</li>
-        <li><strong>Πώς Χρησιμοποιούμε</strong> — επαλήθευση ταυτότητας συσκευής και πληρωμή Pro, συμμόρφωση με κυρώσεις, και παραχώρηση λειτουργιών Free/SGT/Pro.</li>
+        <li><strong>Πώς Χρησιμοποιούμε</strong> — επαλήθευση ταυτότητας συσκευής και πληρωμή Pro και παραχώρηση λειτουργιών Free/SGT/Pro.</li>
         <li><strong>Κοινή χρήση</strong> — Δεν πωλούμε τα δεδομένα σας. Περιορισμένη αποκάλυψη μόνο για συναλλαγές blockchain και νομικές απαιτήσεις.</li>
         <li><strong>Υπηρεσίες Τρίτων</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, διακομιστής σηματοδότησης FileFairy (μόνο εγκατάσταση σύνδεσης — ποτέ το περιεχόμενό σας), διακομιστές STUN/TURN και ο δέκτης ιστού.</li>
         <li><strong>Αποθήκευση και Ασφάλεια</strong> — Όλα τα δεδομένα αποθηκεύονται τοπικά. Δεν λειτουργούμε διακομιστές που αποθηκεύουν τα δεδομένα σας.</li>
-        <li><strong>Γεωγραφικοί Περιορισμοί</strong> — Η εφαρμογή δεν είναι διαθέσιμη σε 54 αποκλεισμένες δικαιοδοσίες. Η τοποθεσία επαληθεύεται κατά την εκκίνηση και πριν από κάθε πληρωμή.</li>
-        <li><strong>Τα Δικαιώματά σας</strong> — πρόσβαση μέσω Ρυθμίσεων, διαγραφή με απεγκατάσταση, αποχώρηση με διακοπή χρήσης. GDPR/CCPA πλήρως υποστηριζόμενα.</li>
+        <li><strong>Κυρώσεις και Συμμόρφωση Εξαγωγών</strong> — Είστε υπεύθυνοι για τη συμμόρφωση με τους νόμους περί κυρώσεων και ελέγχου εξαγωγών που ισχύουν για εσάς. Η εφαρμογή δεν συλλέγει ούτε επαληθεύει την τοποθεσία σας.</li>
+        <li><strong>Τα Δικαιώματά σας</strong> — όλα τα δεδομένα παραμένουν στη συσκευή σας, δεν κρατάμε αντίγραφο σε διακομιστή, διαγραφή με απεγκατάσταση, αποχώρηση με διακοπή χρήσης. GDPR/CCPA πλήρως υποστηριζόμενα.</li>
         <li><strong>Επικοινωνία</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Σε απλά λόγια:</strong> Συλλέγουμε ελάχιστα δεδομένα — κυρίως τη δημόσια διεύθυνση πορτοφολιού σας για πληρωμές και την κατά προσέγγιση τοποθεσία σας για έλεγχο κυρώσεων. Όλα τα άλλα μένουν στο τηλέφωνό σας. Δεν σας παρακολουθούμε, δεν εμφανίζουμε διαφημίσεις και δεν πουλάμε ποτέ τα δεδομένα σας.</div>
+    <div class="summary-box"><strong>Σε απλά λόγια:</strong> Συλλέγουμε ελάχιστα δεδομένα — κυρίως τη δημόσια διεύθυνση πορτοφολιού σας για πληρωμές. Όλα τα άλλα μένουν στο τηλέφωνό σας. Δεν σας παρακολουθούμε, δεν εμφανίζουμε διαφημίσεις και δεν πουλάμε ποτέ τα δεδομένα σας.</div>
 </article>
 
 <!-- ============== SPANISH ============== -->
@@ -229,17 +229,17 @@
     <p>Este documento resume cómo FileFairy maneja sus datos. Para el texto completo, consulte la <a href="#en">sección en inglés más arriba</a>.</p>
     <ol>
         <li><strong>Introducción</strong> — Nos comprometemos a proteger tu privacidad. Principios: minimización de datos, procesamiento local primero, transparencia, solo analítica anónima (sin perfilado) y tú mantienes el control.</li>
-        <li><strong>Información que Recopilamos</strong> — dirección de billetera Solana (identidad del dispositivo y pago de Pro), ubicación aproximada para sanciones, nivel/preferencias (solo local) y recuentos de uso agregados y anónimos (evento + país/ciudad aproximados desde el edge, sin IP, sin identificador). El contenido transferido nunca se recopila — va directo entre dispositivos.</li>
+        <li><strong>Información que Recopilamos</strong> — dirección de billetera Solana (identidad del dispositivo y pago de Pro), nivel/preferencias (solo local) y recuentos de uso agregados y anónimos (evento + país/ciudad aproximados desde el edge, sin IP, sin identificador). El contenido transferido nunca se recopila — va directo entre dispositivos.</li>
         <li><strong>Lo que NO Recopilamos</strong> — sin identificadores personales, sin ID de dispositivo, sin claves privadas, sin almacenar IP, sin rastreadores publicitarios ni perfilado — la analítica es solo anónima y agregada.</li>
-        <li><strong>Cómo Usamos los Datos</strong> — verificación de identidad del dispositivo y pago de Pro, cumplimiento de sanciones, y otorgar funciones Free/SGT/Pro.</li>
+        <li><strong>Cómo Usamos los Datos</strong> — verificación de identidad del dispositivo y pago de Pro, y otorgar funciones Free/SGT/Pro.</li>
         <li><strong>Compartir</strong> — Nunca vendemos sus datos. Divulgación limitada solo para transacciones blockchain y requisitos legales.</li>
         <li><strong>Servicios de Terceros</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, el servidor de señalización de FileFairy (solo establecimiento de conexión — nunca su contenido), servidores STUN/TURN y el receptor web.</li>
         <li><strong>Almacenamiento y Seguridad</strong> — Todos los datos se almacenan localmente. No operamos servidores que almacenen sus datos.</li>
-        <li><strong>Restricciones Geográficas</strong> — La aplicación no está disponible en 54 jurisdicciones bloqueadas. La ubicación se verifica al inicio y antes de cada pago.</li>
-        <li><strong>Sus Derechos</strong> — acceso vía Configuración, eliminación al desinstalar, exclusión al dejar de usar. RGPD/CCPA completamente respaldados.</li>
+        <li><strong>Sanciones y Cumplimiento de Exportación</strong> — Usted es responsable de cumplir las leyes de sanciones y control de exportaciones que le sean aplicables. La aplicación no recopila ni verifica su ubicación.</li>
+        <li><strong>Sus Derechos</strong> — todos los datos permanecen en su dispositivo, no guardamos copia en servidores, eliminación al desinstalar, exclusión al dejar de usar. RGPD/CCPA completamente respaldados.</li>
         <li><strong>Contacto</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>En pocas palabras:</strong> Recopilamos muy pocos datos — principalmente su dirección pública de billetera para pagos y su ubicación aproximada para verificar sanciones. Todo lo demás se queda en su teléfono. No le rastreamos, no mostramos anuncios y nunca vendemos sus datos.</div>
+    <div class="summary-box"><strong>En pocas palabras:</strong> Recopilamos muy pocos datos — principalmente su dirección pública de billetera para pagos. Todo lo demás se queda en su teléfono. No le rastreamos, no mostramos anuncios y nunca vendemos sus datos.</div>
 </article>
 
 <!-- ============== FILIPINO ============== -->
@@ -249,17 +249,17 @@
     <p>Binubuod ng dokumentong ito kung paano hinahawakan ng FileFairy ang iyong data. Para sa buong teksto, tingnan ang <a href="#en">seksyong Ingles sa itaas</a>.</p>
     <ol>
         <li><strong>Panimula</strong> — Nakatuon kami sa pagprotekta ng iyong privacy. Mga prinsipyo: minimal na datos, local-first, transparency, anonymous na analytics lamang (walang profiling), at ikaw ang may kontrol.</li>
-        <li><strong>Impormasyong Kinokolekta</strong> — Solana wallet address (pagkakakilanlan ng device at bayad sa Pro), tinatayang lokasyon para sa sanctions, tier/preferences (lokal lang), at anonymous na aggregate na bilang ng paggamit (event + tinatayang bansa/lungsod mula sa edge, walang IP, walang identifier). Ang inililipat na nilalaman ay hindi kailanman kinokolekta — direkta sa pagitan ng mga device.</li>
+        <li><strong>Impormasyong Kinokolekta</strong> — Solana wallet address (pagkakakilanlan ng device at bayad sa Pro), tier/preferences (lokal lang), at anonymous na aggregate na bilang ng paggamit (event + tinatayang bansa/lungsod mula sa edge, walang IP, walang identifier). Ang inililipat na nilalaman ay hindi kailanman kinokolekta — direkta sa pagitan ng mga device.</li>
         <li><strong>Hindi Namin Kinokolekta</strong> — walang personal identifier, walang device ID, walang private key, walang pag-imbak ng IP, walang advertising tracker o profiling — anonymous at aggregate lang ang analytics.</li>
-        <li><strong>Paano Gamit ang Data</strong> — pag-verify ng pagkakakilanlan ng device at bayad sa Pro, pagsunod sa sanctions, at pagbibigay ng mga feature na Free/SGT/Pro.</li>
+        <li><strong>Paano Gamit ang Data</strong> — pag-verify ng pagkakakilanlan ng device at bayad sa Pro, at pagbibigay ng mga feature na Free/SGT/Pro.</li>
         <li><strong>Pagbabahagi</strong> — Hindi namin ibinebenta ang iyong data. Limitadong disclosure lamang para sa blockchain transactions at legal na pangangailangan.</li>
         <li><strong>Mga Third-Party Services</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, ang signaling server ng FileFairy (setup ng koneksyon lang — hindi ang nilalaman mo), mga STUN/TURN server, at ang web receiver.</li>
         <li><strong>Storage at Seguridad</strong> — Lahat ng data ay nakaimbak nang lokal. Hindi kami nagpapatakbo ng mga server na nag-iimbak ng iyong data.</li>
-        <li><strong>Mga Restriksyon sa Heograpiya</strong> — Hindi available ang app sa 54 na hinarangang hurisdiksyon. Bina-verify ang lokasyon sa paglulunsad at bago ang bawat bayad.</li>
-        <li><strong>Iyong mga Karapatan</strong> — pag-access sa Settings, pag-alis sa pamamagitan ng pag-uninstall, pag-opt-out. GDPR/CCPA buong sinusuportahan.</li>
+        <li><strong>Mga Parusa at Pagsunod sa Export</strong> — Responsibilidad mong sumunod sa mga batas sa parusa at export control na naaangkop sa iyo. Hindi kinokolekta o vine-verify ng app ang iyong lokasyon.</li>
+        <li><strong>Iyong mga Karapatan</strong> — lahat ng data ay nananatili sa iyong device, wala kaming kopya sa server, pag-alis sa pamamagitan ng pag-uninstall, pag-opt-out. GDPR/CCPA buong sinusuportahan.</li>
         <li><strong>Kontak</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Sa simpleng salita:</strong> Kakaunti lang ang kinokolekta naming data — pangunahin ang iyong public wallet address para sa bayad at iyong tinatayang lokasyon para sa pag-check ng parusa. Lahat ng iba ay nananatili sa iyong telepono. Hindi ka namin tina-track, walang ads, at kailanman hindi ibinebenta ang iyong data.</div>
+    <div class="summary-box"><strong>Sa simpleng salita:</strong> Kakaunti lang ang kinokolekta naming data — pangunahin ang iyong public wallet address para sa bayad. Lahat ng iba ay nananatili sa iyong telepono. Hindi ka namin tina-track, walang ads, at kailanman hindi ibinebenta ang iyong data.</div>
 </article>
 
 <!-- ============== FRENCH ============== -->
@@ -269,17 +269,17 @@
     <p>Ce document résume la manière dont FileFairy traite vos données. Pour le texte intégral, consultez la <a href="#en">section anglaise ci-dessus</a>.</p>
     <ol>
         <li><strong>Introduction</strong> — Nous protégeons votre vie privée. Principes : minimisation des données, traitement local d'abord, transparence, uniquement des analyses anonymes (pas de profilage) et vous gardez le contrôle.</li>
-        <li><strong>Informations collectées</strong> — adresse de portefeuille Solana (identité de l'appareil et paiement Pro), localisation approximative pour les sanctions, niveau/préférences (local uniquement) et comptages d'usage agrégés et anonymes (événement + pays/ville approximatifs via l'edge, sans IP, sans identifiant). Le contenu transféré n'est jamais collecté — il passe directement entre appareils.</li>
+        <li><strong>Informations collectées</strong> — adresse de portefeuille Solana (identité de l'appareil et paiement Pro), niveau/préférences (local uniquement) et comptages d'usage agrégés et anonymes (événement + pays/ville approximatifs via l'edge, sans IP, sans identifiant). Le contenu transféré n'est jamais collecté — il passe directement entre appareils.</li>
         <li><strong>Ce que nous ne collectons PAS</strong> — aucun identifiant personnel, aucun ID d'appareil, aucune clé privée, aucun stockage d'IP, aucun traqueur publicitaire ni profilage — les analyses sont uniquement anonymes et agrégées.</li>
-        <li><strong>Utilisation des données</strong> — vérification de l'identité de l'appareil et paiement Pro, conformité aux sanctions, et déblocage des fonctionnalités Free/SGT/Pro.</li>
+        <li><strong>Utilisation des données</strong> — vérification de l'identité de l'appareil et paiement Pro et déblocage des fonctionnalités Free/SGT/Pro.</li>
         <li><strong>Partage</strong> — Nous ne vendons jamais vos données. Divulgation limitée uniquement pour les transactions blockchain et exigences légales.</li>
         <li><strong>Services tiers</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, le serveur de signalisation FileFairy (établissement de connexion uniquement — jamais votre contenu), serveurs STUN/TURN et le récepteur web.</li>
         <li><strong>Stockage et Sécurité</strong> — Toutes les données sont stockées localement. Nous n'exploitons pas de serveurs qui stockent vos données.</li>
-        <li><strong>Restrictions Géographiques</strong> — L'application n'est pas disponible dans 54 juridictions bloquées. La localisation est vérifiée au lancement et avant chaque paiement.</li>
-        <li><strong>Vos Droits</strong> — accès via les Paramètres, suppression par désinstallation, désinscription en cessant l'utilisation. RGPD/CCPA entièrement pris en charge.</li>
+        <li><strong>Sanctions et Conformité à l'Exportation</strong> — Vous êtes responsable du respect des lois sur les sanctions et le contrôle des exportations qui vous sont applicables. L'application ne collecte ni ne vérifie votre localisation.</li>
+        <li><strong>Vos Droits</strong> — toutes les données restent sur votre appareil, nous n'en conservons aucune copie sur serveur, suppression par désinstallation, désinscription en cessant l'utilisation. RGPD/CCPA entièrement pris en charge.</li>
         <li><strong>Contact</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>En clair :</strong> Nous collectons très peu de données — principalement votre adresse de portefeuille publique pour les paiements et votre localisation approximative pour vérifier les sanctions. Tout le reste reste sur votre téléphone. Nous ne vous suivons pas, ne montrons pas de publicité et ne vendons jamais vos données.</div>
+    <div class="summary-box"><strong>En clair :</strong> Nous collectons très peu de données — principalement votre adresse de portefeuille publique pour les paiements. Tout le reste reste sur votre téléphone. Nous ne vous suivons pas, ne montrons pas de publicité et ne vendons jamais vos données.</div>
 </article>
 
 <!-- ============== HINDI ============== -->
@@ -289,17 +289,17 @@
     <p>यह दस्तावेज़ संक्षेप में बताता है कि FileFairy आपके डेटा को कैसे संभालता है। पूर्ण पाठ के लिए, <a href="#en">ऊपर अंग्रेज़ी अनुभाग</a> देखें।</p>
     <ol>
         <li><strong>परिचय</strong> — हम आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध हैं। सिद्धांत: डेटा न्यूनीकरण, पहले स्थानीय प्रोसेसिंग, पारदर्शिता, केवल गुमनाम एनालिटिक्स (कोई प्रोफाइलिंग नहीं), और नियंत्रण आपके पास।</li>
-        <li><strong>एकत्रित जानकारी</strong> — Solana वॉलेट पता (डिवाइस पहचान और Pro भुगतान), प्रतिबंधों के लिए अनुमानित स्थान, टियर/प्राथमिकताएँ (केवल स्थानीय), और गुमनाम समग्र उपयोग गणना (इवेंट + एज से अनुमानित देश/शहर, कोई IP नहीं, कोई पहचानकर्ता नहीं)। स्थानांतरित सामग्री कभी एकत्र नहीं की जाती — यह सीधे डिवाइसों के बीच जाती है।</li>
+        <li><strong>एकत्रित जानकारी</strong> — Solana वॉलेट पता (डिवाइस पहचान और Pro भुगतान), टियर/प्राथमिकताएँ (केवल स्थानीय), और गुमनाम समग्र उपयोग गणना (इवेंट + एज से अनुमानित देश/शहर, कोई IP नहीं, कोई पहचानकर्ता नहीं)। स्थानांतरित सामग्री कभी एकत्र नहीं की जाती — यह सीधे डिवाइसों के बीच जाती है।</li>
         <li><strong>जो हम एकत्र नहीं करते</strong> — कोई व्यक्तिगत पहचानकर्ता नहीं, कोई डिवाइस ID नहीं, कोई निजी कुंजी नहीं, कोई IP भंडारण नहीं, कोई विज्ञापन ट्रैकर या प्रोफाइलिंग नहीं — एनालिटिक्स केवल गुमनाम और समग्र है।</li>
-        <li><strong>उपयोग</strong> — डिवाइस पहचान सत्यापन और Pro भुगतान, प्रतिबंध अनुपालन, और Free/SGT/Pro सुविधाएँ प्रदान करना।</li>
+        <li><strong>उपयोग</strong> — डिवाइस पहचान सत्यापन और Pro भुगतान और Free/SGT/Pro सुविधाएँ प्रदान करना।</li>
         <li><strong>साझा करना</strong> — हम आपका डेटा कभी नहीं बेचते। सीमित खुलासा केवल ब्लॉकचेन लेनदेन और कानूनी आवश्यकताओं के लिए।</li>
         <li><strong>तृतीय-पक्ष सेवाएँ</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairy सिग्नलिंग सर्वर (केवल कनेक्शन सेटअप — कभी आपकी सामग्री नहीं), STUN/TURN सर्वर, और वेब रिसीवर।</li>
         <li><strong>संग्रहण और सुरक्षा</strong> — सभी डेटा स्थानीय रूप से संग्रहीत हैं। हम आपके डेटा को संग्रहीत करने वाले सर्वर नहीं चलाते।</li>
-        <li><strong>भौगोलिक प्रतिबंध</strong> — ऐप 54 अवरुद्ध न्यायालयों में उपलब्ध नहीं है। स्थान को लॉन्च और प्रत्येक भुगतान से पहले सत्यापित किया जाता है।</li>
-        <li><strong>आपके अधिकार</strong> — सेटिंग्स के माध्यम से पहुंच, अनइंस्टॉल द्वारा हटाना, उपयोग बंद करके ऑप्ट-आउट। GDPR/CCPA पूरी तरह से समर्थित।</li>
+        <li><strong>प्रतिबंध और निर्यात अनुपालन</strong> — आप पर लागू प्रतिबंध और निर्यात-नियंत्रण कानूनों का पालन करना आपकी ज़िम्मेदारी है। ऐप आपका स्थान न तो एकत्र करता है और न ही सत्यापित करता है।</li>
+        <li><strong>आपके अधिकार</strong> — सभी डेटा आपके डिवाइस पर ही रहता है, हमारे सर्वर पर कोई प्रति नहीं, अनइंस्टॉल द्वारा हटाना, उपयोग बंद करके ऑप्ट-आउट। GDPR/CCPA पूरी तरह से समर्थित।</li>
         <li><strong>संपर्क</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>सरल शब्दों में:</strong> हम बहुत कम डेटा एकत्र करते हैं — मुख्य रूप से भुगतान के लिए आपका सार्वजनिक वॉलेट पता और प्रतिबंध जांच के लिए आपका अनुमानित स्थान। बाकी सब कुछ आपके फोन पर ही रहता है। हम आपको ट्रैक नहीं करते, विज्ञापन नहीं दिखाते, और आपका डेटा कभी नहीं बेचते।</div>
+    <div class="summary-box"><strong>सरल शब्दों में:</strong> हम बहुत कम डेटा एकत्र करते हैं — मुख्य रूप से भुगतान के लिए आपका सार्वजनिक वॉलेट पता। बाकी सब कुछ आपके फोन पर ही रहता है। हम आपको ट्रैक नहीं करते, विज्ञापन नहीं दिखाते, और आपका डेटा कभी नहीं बेचते।</div>
 </article>
 
 <!-- ============== HUNGARIAN ============== -->
@@ -309,17 +309,17 @@
     <p>Ez a dokumentum összefoglalja, hogyan kezeli a(z) FileFairy az adatait. A teljes szöveg a <a href="#en">fenti angol szakaszban</a> található.</p>
     <ol>
         <li><strong>Bevezetés</strong> — Elkötelezettek vagyunk az adatvédelme mellett. Elvek: adatminimalizálás, helyi feldolgozás előbb, átláthatóság, csak névtelen analitika (nincs profilalkotás), és Öné az irányítás.</li>
-        <li><strong>Gyűjtött információk</strong> — Solana tárcacím (eszközazonosítás és Pro fizetés), hozzávetőleges hely a szankciókhoz, szint/beállítások (csak helyben) és névtelen összesített használati számok (esemény + hozzávetőleges ország/város az edge-ről, nincs IP, nincs azonosító). Az átvitt tartalmat soha nem gyűjtjük — közvetlenül az eszközök között halad.</li>
+        <li><strong>Gyűjtött információk</strong> — Solana tárcacím (eszközazonosítás és Pro fizetés), szint/beállítások (csak helyben) és névtelen összesített használati számok (esemény + hozzávetőleges ország/város az edge-ről, nincs IP, nincs azonosító). Az átvitt tartalmat soha nem gyűjtjük — közvetlenül az eszközök között halad.</li>
         <li><strong>Amit NEM gyűjtünk</strong> — nincsenek személyes azonosítók, eszközazonosítók, privát kulcsok, IP-tárolás, hirdetéskövetők vagy profilalkotás — az analitika csak névtelen és összesített.</li>
-        <li><strong>Adatfelhasználás</strong> — eszközazonosítás ellenőrzése és Pro fizetés, szankciók betartása, valamint a Free/SGT/Pro funkciók megadása.</li>
+        <li><strong>Adatfelhasználás</strong> — eszközazonosítás ellenőrzése és Pro fizetés, valamint a Free/SGT/Pro funkciók megadása.</li>
         <li><strong>Megosztás</strong> — Soha nem adjuk el adatait. Korlátozott közzététel csak blockchain tranzakciókhoz és jogi követelményekhez.</li>
         <li><strong>Harmadik fél szolgáltatásai</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, a FileFairy jelzőszerver (csak kapcsolatfelvétel — soha nem a tartalma), STUN/TURN szerverek és a webes fogadó.</li>
         <li><strong>Tárolás és biztonság</strong> — Minden adat helyileg tárolódik. Nem üzemeltetünk az Ön adatait tároló szervereket.</li>
-        <li><strong>Földrajzi korlátozások</strong> — Az alkalmazás 54 letiltott joghatóságban nem érhető el. Hely indításkor és minden fizetés előtt ellenőrizve.</li>
-        <li><strong>Jogai</strong> — hozzáférés a Beállításokon keresztül, törlés az eltávolítással, leiratkozás a használat befejezésével. GDPR/CCPA teljes mértékben támogatott.</li>
+        <li><strong>Szankciók és exportmegfelelés</strong> — Ön felelős az Önre vonatkozó szankciós és exportellenőrzési törvények betartásáért. Az alkalmazás nem gyűjti és nem ellenőrzi a tartózkodási helyét.</li>
+        <li><strong>Jogai</strong> — minden adat az Ön eszközén marad, nálunk nincs szerveroldali másolat, törlés az eltávolítással, leiratkozás a használat befejezésével. GDPR/CCPA teljes mértékben támogatott.</li>
         <li><strong>Kapcsolat</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Egyszerűen:</strong> Nagyon kevés adatot gyűjtünk — főleg a nyilvános pénztárcacímét fizetésekhez és hozzávetőleges helyét a szankciók ellenőrzéséhez. Minden más a telefonján marad. Nem követjük Önt, nem mutatunk hirdetéseket, és soha nem adjuk el adatait.</div>
+    <div class="summary-box"><strong>Egyszerűen:</strong> Nagyon kevés adatot gyűjtünk — főleg a nyilvános pénztárcacímét fizetésekhez. Minden más a telefonján marad. Nem követjük Önt, nem mutatunk hirdetéseket, és soha nem adjuk el adatait.</div>
 </article>
 
 <!-- ============== INDONESIAN ============== -->
@@ -329,17 +329,17 @@
     <p>Dokumen ini meringkas bagaimana FileFairy menangani data Anda. Untuk teks lengkap, lihat <a href="#en">bagian bahasa Inggris di atas</a>.</p>
     <ol>
         <li><strong>Pendahuluan</strong> — Kami berkomitmen melindungi privasi Anda. Prinsip: minimalisasi data, pemrosesan lokal dulu, transparansi, hanya analitik anonim (tanpa pembuatan profil), dan Anda tetap mengendalikan.</li>
-        <li><strong>Informasi yang Dikumpulkan</strong> — alamat dompet Solana (identitas perangkat dan pembayaran Pro), lokasi perkiraan untuk sanksi, tingkat/preferensi (lokal saja), dan hitungan penggunaan agregat anonim (peristiwa + perkiraan negara/kota dari edge, tanpa IP, tanpa pengidentifikasi). Konten yang ditransfer tidak pernah dikumpulkan — langsung antar perangkat.</li>
+        <li><strong>Informasi yang Dikumpulkan</strong> — alamat dompet Solana (identitas perangkat dan pembayaran Pro), tingkat/preferensi (lokal saja), dan hitungan penggunaan agregat anonim (peristiwa + perkiraan negara/kota dari edge, tanpa IP, tanpa pengidentifikasi). Konten yang ditransfer tidak pernah dikumpulkan — langsung antar perangkat.</li>
         <li><strong>Yang TIDAK Kami Kumpulkan</strong> — tanpa pengidentifikasi pribadi, ID perangkat, kunci privat, penyimpanan IP, pelacak iklan, atau pembuatan profil — analitik hanya anonim dan agregat.</li>
-        <li><strong>Penggunaan</strong> — verifikasi identitas perangkat dan pembayaran Pro, kepatuhan sanksi, dan pemberian fitur Free/SGT/Pro.</li>
+        <li><strong>Penggunaan</strong> — verifikasi identitas perangkat dan pembayaran Pro, dan pemberian fitur Free/SGT/Pro.</li>
         <li><strong>Berbagi</strong> — Kami tidak pernah menjual data Anda. Pengungkapan terbatas hanya untuk transaksi blockchain dan kebutuhan hukum.</li>
         <li><strong>Layanan Pihak Ketiga</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, server signaling FileFairy (hanya penyiapan koneksi — bukan konten Anda), server STUN/TURN, dan penerima web.</li>
         <li><strong>Penyimpanan dan Keamanan</strong> — Semua data disimpan lokal. Kami tidak mengoperasikan server yang menyimpan data Anda.</li>
-        <li><strong>Pembatasan Geografis</strong> — Aplikasi tidak tersedia di 54 yurisdiksi yang diblokir. Lokasi diverifikasi saat peluncuran dan sebelum setiap pembayaran.</li>
-        <li><strong>Hak Anda</strong> — akses melalui Pengaturan, penghapusan dengan uninstall, opt-out dengan berhenti menggunakan. GDPR/CCPA didukung penuh.</li>
+        <li><strong>Sanksi dan Kepatuhan Ekspor</strong> — Anda bertanggung jawab untuk mematuhi undang-undang sanksi dan pengendalian ekspor yang berlaku bagi Anda. Aplikasi tidak mengumpulkan atau memverifikasi lokasi Anda.</li>
+        <li><strong>Hak Anda</strong> — semua data tetap di perangkat Anda, kami tidak menyimpan salinan di server, penghapusan dengan uninstall, opt-out dengan berhenti menggunakan. GDPR/CCPA didukung penuh.</li>
         <li><strong>Kontak</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Sederhananya:</strong> Kami mengumpulkan sangat sedikit data — terutama alamat dompet publik Anda untuk pembayaran dan lokasi perkiraan Anda untuk pemeriksaan sanksi. Semua lainnya tetap di ponsel Anda. Kami tidak melacak Anda, tidak menampilkan iklan, dan tidak pernah menjual data Anda.</div>
+    <div class="summary-box"><strong>Sederhananya:</strong> Kami mengumpulkan sangat sedikit data — terutama alamat dompet publik Anda untuk pembayaran. Semua lainnya tetap di ponsel Anda. Kami tidak melacak Anda, tidak menampilkan iklan, dan tidak pernah menjual data Anda.</div>
 </article>
 
 <!-- ============== ITALIAN ============== -->
@@ -349,17 +349,17 @@
     <p>Questo documento riassume come FileFairy gestisce i tuoi dati. Per il testo completo, consulta la <a href="#en">sezione in inglese sopra</a>.</p>
     <ol>
         <li><strong>Introduzione</strong> — Ci impegniamo a proteggere la tua privacy. Principi: minimizzazione dei dati, elaborazione locale prima di tutto, trasparenza, solo analisi anonime (nessuna profilazione) e il controllo resta tuo.</li>
-        <li><strong>Informazioni Raccolte</strong> — indirizzo del wallet Solana (identità del dispositivo e pagamento Pro), posizione approssimativa per le sanzioni, livello/preferenze (solo locale) e conteggi d'uso aggregati e anonimi (evento + paese/città approssimativi dall'edge, nessun IP, nessun identificatore). Il contenuto trasferito non viene mai raccolto — passa direttamente tra i dispositivi.</li>
+        <li><strong>Informazioni Raccolte</strong> — indirizzo del wallet Solana (identità del dispositivo e pagamento Pro), livello/preferenze (solo locale) e conteggi d'uso aggregati e anonimi (evento + paese/città approssimativi dall'edge, nessun IP, nessun identificatore). Il contenuto trasferito non viene mai raccolto — passa direttamente tra i dispositivi.</li>
         <li><strong>Cosa NON Raccogliamo</strong> — nessun identificatore personale, ID dispositivo, chiavi private, archiviazione di IP, tracker pubblicitari o profilazione — l'analisi è solo anonima e aggregata.</li>
-        <li><strong>Utilizzo</strong> — verifica dell'identità del dispositivo e pagamento Pro, conformità alle sanzioni, e sblocco delle funzioni Free/SGT/Pro.</li>
+        <li><strong>Utilizzo</strong> — verifica dell'identità del dispositivo e pagamento Pro e sblocco delle funzioni Free/SGT/Pro.</li>
         <li><strong>Condivisione</strong> — Non vendiamo mai i tuoi dati. Divulgazione limitata solo per transazioni blockchain e requisiti legali.</li>
         <li><strong>Servizi di Terze Parti</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, il server di segnalazione FileFairy (solo instaurazione della connessione — mai i tuoi contenuti), server STUN/TURN e il ricevitore web.</li>
         <li><strong>Archiviazione e Sicurezza</strong> — Tutti i dati sono archiviati localmente. Non gestiamo server che memorizzano i tuoi dati.</li>
-        <li><strong>Restrizioni Geografiche</strong> — L'app non è disponibile in 54 giurisdizioni bloccate. La posizione è verificata all'avvio e prima di ogni pagamento.</li>
-        <li><strong>I Tuoi Diritti</strong> — accesso tramite Impostazioni, eliminazione con disinstallazione, rinuncia con interruzione dell'uso. GDPR/CCPA pienamente supportati.</li>
+        <li><strong>Sanzioni e Conformità all'Esportazione</strong> — Sei responsabile del rispetto delle leggi su sanzioni e controllo delle esportazioni a te applicabili. L'app non raccoglie né verifica la tua posizione.</li>
+        <li><strong>I Tuoi Diritti</strong> — tutti i dati restano sul tuo dispositivo, non ne conserviamo copie sui server, eliminazione con disinstallazione, rinuncia con interruzione dell'uso. GDPR/CCPA pienamente supportati.</li>
         <li><strong>Contatto</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>In breve:</strong> Raccogliamo pochissimi dati — principalmente il tuo indirizzo del portafoglio pubblico per i pagamenti e la tua posizione approssimativa per il controllo delle sanzioni. Tutto il resto rimane sul tuo telefono. Non ti tracciamo, non mostriamo pubblicità e non vendiamo mai i tuoi dati.</div>
+    <div class="summary-box"><strong>In breve:</strong> Raccogliamo pochissimi dati — principalmente il tuo indirizzo del portafoglio pubblico per i pagamenti. Tutto il resto rimane sul tuo telefono. Non ti tracciamo, non mostriamo pubblicità e non vendiamo mai i tuoi dati.</div>
 </article>
 
 <!-- ============== JAPANESE ============== -->
@@ -369,17 +369,17 @@
     <p>本書はFileFairyがあなたのデータをどのように扱うかを要約したものです。完全な本文は<a href="#en">上記の英語セクション</a>をご参照ください。</p>
     <ol>
         <li><strong>はじめに</strong> — 私たちはあなたのプライバシーを守ります。原則:データ最小化、ローカル優先の処理、透明性、匿名の分析のみ(プロファイリングなし)、そして主導権はあなたに。</li>
-        <li><strong>収集する情報</strong> — Solanaウォレットアドレス(端末認証とPro決済)、制裁遵守のための大まかな位置、ティア/設定(ローカルのみ)、および匿名の集計利用回数(イベント+エッジ由来の大まかな国/都市、IPなし、識別子なし)。転送内容は一切収集されず、端末間を直接移動します。</li>
+        <li><strong>収集する情報</strong> — Solanaウォレットアドレス(端末認証とPro決済)、ティア/設定(ローカルのみ)、および匿名の集計利用回数(イベント+エッジ由来の大まかな国/都市、IPなし、識別子なし)。転送内容は一切収集されず、端末間を直接移動します。</li>
         <li><strong>収集しない情報</strong> — 個人識別子なし、端末IDなし、秘密鍵なし、IP保存なし、広告トラッカーやプロファイリングなし — 分析は匿名の集計のみです。</li>
-        <li><strong>使用方法</strong> — 端末認証とPro決済、制裁遵守、Free/SGT/Pro機能の付与。</li>
+        <li><strong>使用方法</strong> — 端末認証とPro決済、Free/SGT/Pro機能の付与。</li>
         <li><strong>共有</strong> — データを販売することは決してありません。ブロックチェーン取引と法的要件のみ限定的開示。</li>
         <li><strong>第三者サービス</strong> — Solana Blockchain、Mobile Wallet Adapter/Seed Vault、FileFairyシグナリングサーバー(接続確立のみ—内容は扱いません)、STUN/TURNサーバー、Web受信ページ。</li>
         <li><strong>保存とセキュリティ</strong> — すべてのデータはローカルに保存されます。あなたのデータを保存するサーバーは運用していません。</li>
-        <li><strong>地理的制限</strong> — アプリは54の制限管轄区域では利用不可。位置は起動時と各支払い前に確認されます。</li>
-        <li><strong>あなたの権利</strong> — 設定からアクセス、アンインストールで削除、使用停止でオプトアウト。GDPR/CCPA完全サポート。</li>
+        <li><strong>制裁および輸出コンプライアンス</strong> — お客様に適用される制裁および輸出管理法の遵守はお客様の責任です。アプリはお客様の位置を収集も確認もしません。</li>
+        <li><strong>あなたの権利</strong> — すべてのデータは端末内に保存され、当社のサーバーに控えはありません、アンインストールで削除、使用停止でオプトアウト。GDPR/CCPA完全サポート。</li>
         <li><strong>連絡先</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>簡単に言うと:</strong> 収集するデータは非常に少なく、主に支払い用のあなたの公開ウォレットアドレスと制裁チェック用の概算位置です。それ以外はすべてあなたの端末に留まります。追跡せず、広告を表示せず、データを販売することは決してありません。</div>
+    <div class="summary-box"><strong>簡単に言うと:</strong> 収集するデータは非常に少なく、主に支払い用のあなたの公開ウォレットアドレスです。それ以外はすべてあなたの端末に留まります。追跡せず、広告を表示せず、データを販売することは決してありません。</div>
 </article>
 
 <!-- ============== KOREAN ============== -->
@@ -389,17 +389,17 @@
     <p>이 문서는 FileFairy이 귀하의 데이터를 어떻게 처리하는지 요약합니다. 전체 본문은 <a href="#en">위의 영어 섹션</a>을 참조하십시오.</p>
     <ol>
         <li><strong>소개</strong> — 우리는 귀하의 개인정보 보호를 약속합니다. 원칙: 데이터 최소화, 로컬 우선 처리, 투명성, 익명 분석만(프로파일링 없음), 그리고 통제권은 귀하에게 있습니다.</li>
-        <li><strong>수집하는 정보</strong> — Solana 지갑 주소(기기 신원 및 Pro 결제), 제재 준수를 위한 대략적 위치, 등급/환경설정(로컬 전용), 익명 집계 사용 횟수(이벤트 + 엣지에서 파생된 대략적 국가/도시, IP 없음, 식별자 없음). 전송 콘텐츠는 절대 수집되지 않으며 기기 간 직접 전달됩니다.</li>
+        <li><strong>수집하는 정보</strong> — Solana 지갑 주소(기기 신원 및 Pro 결제), 등급/환경설정(로컬 전용), 익명 집계 사용 횟수(이벤트 + 엣지에서 파생된 대략적 국가/도시, IP 없음, 식별자 없음). 전송 콘텐츠는 절대 수집되지 않으며 기기 간 직접 전달됩니다.</li>
         <li><strong>수집하지 않는 정보</strong> — 개인 식별자 없음, 기기 ID 없음, 개인 키 없음, IP 저장 없음, 광고 추적기나 프로파일링 없음 — 분석은 익명 집계만 수행합니다.</li>
-        <li><strong>사용 방법</strong> — 기기 신원 확인 및 Pro 결제, 제재 준수, Free/SGT/Pro 기능 부여.</li>
+        <li><strong>사용 방법</strong> — 기기 신원 확인 및 Pro 결제, Free/SGT/Pro 기능 부여.</li>
         <li><strong>공유</strong> — 귀하의 데이터를 절대 판매하지 않습니다. 블록체인 거래 및 법적 요구사항에만 제한적 공개.</li>
         <li><strong>제3자 서비스</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairy 시그널링 서버(연결 설정만 — 콘텐츠는 취급하지 않음), STUN/TURN 서버, 웹 수신 페이지.</li>
         <li><strong>저장 및 보안</strong> — 모든 데이터는 로컬에 저장됩니다. 귀하의 데이터를 저장하는 서버를 운영하지 않습니다.</li>
-        <li><strong>지리적 제한</strong> — 앱은 54개 차단된 관할 구역에서 사용할 수 없습니다. 위치는 실행 시 및 각 결제 전 확인됩니다.</li>
-        <li><strong>귀하의 권리</strong> — 설정을 통한 액세스, 제거를 통한 삭제, 사용 중단을 통한 옵트아웃. GDPR/CCPA 완전 지원.</li>
+        <li><strong>제재 및 수출 준수</strong> — 귀하에게 적용되는 제재 및 수출 통제법 준수는 귀하의 책임입니다. 앱은 귀하의 위치를 수집하거나 확인하지 않습니다.</li>
+        <li><strong>귀하의 권리</strong> — 모든 데이터는 기기에 저장되며 서버에 사본이 없습니다, 제거를 통한 삭제, 사용 중단을 통한 옵트아웃. GDPR/CCPA 완전 지원.</li>
         <li><strong>문의</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>간단히 말하면:</strong> 매우 적은 데이터만 수집합니다 — 주로 결제용 공개 지갑 주소와 제재 확인용 대략적 위치입니다. 그 외 모든 것은 귀하의 휴대폰에 남아 있습니다. 추적하지 않고, 광고를 표시하지 않으며, 절대 데이터를 판매하지 않습니다.</div>
+    <div class="summary-box"><strong>간단히 말하면:</strong> 매우 적은 데이터만 수집합니다 — 주로 결제용 공개 지갑 주소입니다. 그 외 모든 것은 귀하의 휴대폰에 남아 있습니다. 추적하지 않고, 광고를 표시하지 않으며, 절대 데이터를 판매하지 않습니다.</div>
 </article>
 
 <!-- ============== DUTCH ============== -->
@@ -409,17 +409,17 @@
     <p>Dit document vat samen hoe FileFairy omgaat met uw gegevens. Voor de volledige tekst zie het <a href="#en">Engelse gedeelte hierboven</a>.</p>
     <ol>
         <li><strong>Introductie</strong> — Wij beschermen uw privacy. Principes: dataminimalisatie, lokaal eerst, transparantie, alleen anonieme analyses (geen profilering) en u houdt de controle.</li>
-        <li><strong>Verzamelde informatie</strong> — Solana-walletadres (apparaatidentiteit en Pro-betaling), globale locatie voor sancties, niveau/voorkeuren (alleen lokaal) en anonieme geaggregeerde gebruikstellingen (gebeurtenis + globale land/stad via de edge, geen IP, geen identificator). Overgedragen inhoud wordt nooit verzameld — die gaat direct tussen apparaten.</li>
+        <li><strong>Verzamelde informatie</strong> — Solana-walletadres (apparaatidentiteit en Pro-betaling), niveau/voorkeuren (alleen lokaal) en anonieme geaggregeerde gebruikstellingen (gebeurtenis + globale land/stad via de edge, geen IP, geen identificator). Overgedragen inhoud wordt nooit verzameld — die gaat direct tussen apparaten.</li>
         <li><strong>Wat we NIET verzamelen</strong> — geen persoonlijke identificatoren, apparaat-ID's, privésleutels, IP-opslag, advertentietrackers of profilering — analyses zijn alleen anoniem en geaggregeerd.</li>
-        <li><strong>Gebruik</strong> — verificatie van apparaatidentiteit en Pro-betaling, sanctienaleving, en het vrijgeven van Free/SGT/Pro-functies.</li>
+        <li><strong>Gebruik</strong> — verificatie van apparaatidentiteit en Pro-betaling en het vrijgeven van Free/SGT/Pro-functies.</li>
         <li><strong>Delen</strong> — Wij verkopen uw gegevens nooit. Beperkte openbaarmaking alleen voor blockchaintransacties en juridische vereisten.</li>
         <li><strong>Diensten van derden</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, de FileFairy-signaleringsserver (alleen verbindingsopbouw — nooit uw inhoud), STUN/TURN-servers en de webontvanger.</li>
         <li><strong>Opslag en Beveiliging</strong> — Alle gegevens worden lokaal opgeslagen. We exploiteren geen servers die uw gegevens opslaan.</li>
-        <li><strong>Geografische Beperkingen</strong> — De app is niet beschikbaar in 54 geblokkeerde rechtsgebieden. Locatie wordt gecontroleerd bij opstarten en voor elke betaling.</li>
-        <li><strong>Uw Rechten</strong> — toegang via Instellingen, verwijdering door deïnstalleren, opt-out door gebruik te stoppen. AVG/CCPA volledig ondersteund.</li>
+        <li><strong>Sancties en Exportnaleving</strong> — U bent verantwoordelijk voor naleving van de op u van toepassing zijnde sancties- en exportcontrolewetten. De app verzamelt of verifieert uw locatie niet.</li>
+        <li><strong>Uw Rechten</strong> — alle gegevens blijven op uw apparaat, wij bewaren geen serverkopie, verwijdering door deïnstalleren, opt-out door gebruik te stoppen. AVG/CCPA volledig ondersteund.</li>
         <li><strong>Contact</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Kort gezegd:</strong> We verzamelen heel weinig gegevens — voornamelijk uw openbare portemonnee-adres voor betalingen en uw geschatte locatie voor sanctiecontrole. Al het andere blijft op uw telefoon. We volgen u niet, tonen geen advertenties en verkopen uw gegevens nooit.</div>
+    <div class="summary-box"><strong>Kort gezegd:</strong> We verzamelen heel weinig gegevens — voornamelijk uw openbare portemonnee-adres voor betalingen. Al het andere blijft op uw telefoon. We volgen u niet, tonen geen advertenties en verkopen uw gegevens nooit.</div>
 </article>
 
 <!-- ============== POLISH ============== -->
@@ -429,17 +429,17 @@
     <p>Ten dokument podsumowuje sposób, w jaki FileFairy obsługuje Twoje dane. Pełny tekst znajduje się w <a href="#en">sekcji angielskiej powyżej</a>.</p>
     <ol>
         <li><strong>Wprowadzenie</strong> — Chronimy Twoją prywatność. Zasady: minimalizacja danych, przetwarzanie najpierw lokalne, przejrzystość, wyłącznie anonimowa analityka (bez profilowania), a kontrolę masz Ty.</li>
-        <li><strong>Zbierane informacje</strong> — adres portfela Solana (tożsamość urządzenia i płatność Pro), przybliżona lokalizacja do sankcji, poziom/preferencje (tylko lokalnie) oraz anonimowe zbiorcze liczby użycia (zdarzenie + przybliżony kraj/miasto z edge, bez IP, bez identyfikatora). Przesyłana treść nigdy nie jest zbierana — trafia bezpośrednio między urządzenia.</li>
+        <li><strong>Zbierane informacje</strong> — adres portfela Solana (tożsamość urządzenia i płatność Pro), poziom/preferencje (tylko lokalnie) oraz anonimowe zbiorcze liczby użycia (zdarzenie + przybliżony kraj/miasto z edge, bez IP, bez identyfikatora). Przesyłana treść nigdy nie jest zbierana — trafia bezpośrednio między urządzenia.</li>
         <li><strong>Czego NIE zbieramy</strong> — brak identyfikatorów osobowych, ID urządzeń, kluczy prywatnych, przechowywania IP, trackerów reklamowych czy profilowania — analityka jest wyłącznie anonimowa i zbiorcza.</li>
-        <li><strong>Wykorzystanie</strong> — weryfikacja tożsamości urządzenia i płatność Pro, zgodność z sankcjami oraz przyznawanie funkcji Free/SGT/Pro.</li>
+        <li><strong>Wykorzystanie</strong> — weryfikacja tożsamości urządzenia i płatność Pro oraz przyznawanie funkcji Free/SGT/Pro.</li>
         <li><strong>Udostępnianie</strong> — Nigdy nie sprzedajemy Twoich danych. Ograniczone ujawnianie tylko dla transakcji blockchain i wymagań prawnych.</li>
         <li><strong>Usługi stron trzecich</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, serwer sygnalizacyjny FileFairy (tylko nawiązanie połączenia — nigdy Twoja treść), serwery STUN/TURN i odbiornik webowy.</li>
         <li><strong>Przechowywanie i bezpieczeństwo</strong> — Wszystkie dane są przechowywane lokalnie. Nie prowadzimy serwerów przechowujących Twoje dane.</li>
-        <li><strong>Ograniczenia geograficzne</strong> — Aplikacja nie jest dostępna w 54 zablokowanych jurysdykcjach. Lokalizacja jest weryfikowana przy uruchomieniu i przed każdą płatnością.</li>
-        <li><strong>Twoje prawa</strong> — dostęp przez Ustawienia, usuwanie przez odinstalowanie, rezygnacja przez zaprzestanie używania. RODO/CCPA w pełni obsługiwane.</li>
+        <li><strong>Sankcje i zgodność eksportowa</strong> — Odpowiadasz za przestrzeganie mających do Ciebie zastosowanie przepisów o sankcjach i kontroli eksportu. Aplikacja nie zbiera ani nie weryfikuje Twojej lokalizacji.</li>
+        <li><strong>Twoje prawa</strong> — wszystkie dane pozostają na Twoim urządzeniu, nie mamy kopii na serwerze, usuwanie przez odinstalowanie, rezygnacja przez zaprzestanie używania. RODO/CCPA w pełni obsługiwane.</li>
         <li><strong>Kontakt</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Krótko mówiąc:</strong> Zbieramy bardzo niewiele danych — głównie Twój publiczny adres portfela do płatności i przybliżoną lokalizację do sprawdzenia sankcji. Wszystko inne pozostaje na Twoim telefonie. Nie śledzimy Cię, nie pokazujemy reklam i nigdy nie sprzedajemy Twoich danych.</div>
+    <div class="summary-box"><strong>Krótko mówiąc:</strong> Zbieramy bardzo niewiele danych — głównie Twój publiczny adres portfela do płatności. Wszystko inne pozostaje na Twoim telefonie. Nie śledzimy Cię, nie pokazujemy reklam i nigdy nie sprzedajemy Twoich danych.</div>
 </article>
 
 <!-- ============== PORTUGUESE (BRAZIL) ============== -->
@@ -449,17 +449,17 @@
     <p>Este documento resume como FileFairy lida com seus dados. Para o texto completo, consulte a <a href="#en">seção em inglês acima</a>.</p>
     <ol>
         <li><strong>Introdução</strong> — Temos o compromisso de proteger sua privacidade. Princípios: minimização de dados, processamento local primeiro, transparência, apenas análise anônima (sem perfilamento) e você mantém o controle.</li>
-        <li><strong>Informações Coletadas</strong> — endereço da carteira Solana (identidade do dispositivo e pagamento do Pro), localização aproximada para sanções, nível/preferências (apenas local) e contagens de uso agregadas e anônimas (evento + país/cidade aproximados da edge, sem IP, sem identificador). O conteúdo transferido nunca é coletado — vai direto entre dispositivos.</li>
+        <li><strong>Informações Coletadas</strong> — endereço da carteira Solana (identidade do dispositivo e pagamento do Pro), nível/preferências (apenas local) e contagens de uso agregadas e anônimas (evento + país/cidade aproximados da edge, sem IP, sem identificador). O conteúdo transferido nunca é coletado — vai direto entre dispositivos.</li>
         <li><strong>O Que NÃO Coletamos</strong> — sem identificadores pessoais, IDs de dispositivo, chaves privadas, armazenamento de IP, rastreadores de anúncios ou perfilamento — a análise é apenas anônima e agregada.</li>
         <li><strong>Como Usamos</strong> — verificação de identidade do dispositivo e pagamento do Pro, conformidade com sanções, e concessão de recursos Free/SGT/Pro.</li>
         <li><strong>Compartilhamento</strong> — Nunca vendemos seus dados. Divulgação limitada apenas para transações blockchain e requisitos legais.</li>
         <li><strong>Serviços de Terceiros</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, o servidor de sinalização do FileFairy (apenas estabelecimento de conexão — nunca seu conteúdo), servidores STUN/TURN e o receptor web.</li>
         <li><strong>Armazenamento e Segurança</strong> — Todos os dados são armazenados localmente. Não operamos servidores que armazenam seus dados.</li>
-        <li><strong>Restrições Geográficas</strong> — O app não está disponível em 54 jurisdições bloqueadas. A localização é verificada na inicialização e antes de cada pagamento.</li>
-        <li><strong>Seus Direitos</strong> — acesso via Configurações, exclusão por desinstalação, opt-out interrompendo o uso. LGPD/GDPR/CCPA totalmente suportados.</li>
+        <li><strong>Sanções e Conformidade de Exportação</strong> — Você é responsável por cumprir as leis de sanções e controle de exportação aplicáveis a você. O aplicativo não coleta nem verifica sua localização.</li>
+        <li><strong>Seus Direitos</strong> — todos os dados permanecem no seu dispositivo, não guardamos cópia em servidor, exclusão por desinstalação, opt-out interrompendo o uso. LGPD/GDPR/CCPA totalmente suportados.</li>
         <li><strong>Contato</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Em resumo:</strong> Coletamos muito poucos dados — principalmente seu endereço de carteira público para pagamentos e sua localização aproximada para verificar sanções. Tudo o mais permanece em seu telefone. Não te rastreamos, não mostramos anúncios e nunca vendemos seus dados.</div>
+    <div class="summary-box"><strong>Em resumo:</strong> Coletamos muito poucos dados — principalmente seu endereço de carteira público para pagamentos. Tudo o mais permanece em seu telefone. Não te rastreamos, não mostramos anúncios e nunca vendemos seus dados.</div>
 </article>
 
 <!-- ============== BENGALI ============== -->
@@ -469,17 +469,17 @@
     <p>এই নথিটি FileFairy আপনার ডেটা কীভাবে পরিচালনা করে তা সারাংশ করে। সম্পূর্ণ পাঠ্যের জন্য, <a href="#en">উপরের ইংরেজি বিভাগটি</a> দেখুন।</p>
     <ol>
         <li><strong>ভূমিকা</strong> — আমরা আপনার গোপনীয়তা রক্ষায় প্রতিশ্রুতিবদ্ধ। নীতিমালা: ডেটা ন্যূনতমকরণ, স্থানীয়-প্রথম প্রক্রিয়াকরণ, স্বচ্ছতা, শুধুমাত্র বেনামী অ্যানালিটিক্স (কোনো প্রোফাইলিং নয়), এবং নিয়ন্ত্রণ আপনারই।</li>
-        <li><strong>সংগৃহীত তথ্য</strong> — Solana ওয়ালেট ঠিকানা (ডিভাইস পরিচয় ও Pro পেমেন্ট), নিষেধাজ্ঞা মেনে চলার জন্য আনুমানিক অবস্থান, টিয়ার/পছন্দ (শুধু স্থানীয়), এবং বেনামী সমষ্টিগত ব্যবহার গণনা (ইভেন্ট + এজ থেকে আনুমানিক দেশ/শহর, কোনো IP নেই, কোনো শনাক্তকারী নেই)। স্থানান্তরিত বিষয়বস্তু কখনও সংগ্রহ করা হয় না — সরাসরি ডিভাইসের মধ্যে যায়।</li>
+        <li><strong>সংগৃহীত তথ্য</strong> — Solana ওয়ালেট ঠিকানা (ডিভাইস পরিচয় ও Pro পেমেন্ট), টিয়ার/পছন্দ (শুধু স্থানীয়), এবং বেনামী সমষ্টিগত ব্যবহার গণনা (ইভেন্ট + এজ থেকে আনুমানিক দেশ/শহর, কোনো IP নেই, কোনো শনাক্তকারী নেই)। স্থানান্তরিত বিষয়বস্তু কখনও সংগ্রহ করা হয় না — সরাসরি ডিভাইসের মধ্যে যায়।</li>
         <li><strong>আমরা যা সংগ্রহ করি না</strong> — কোনো ব্যক্তিগত শনাক্তকারী নয়, ডিভাইস আইডি নয়, প্রাইভেট কী নয়, IP সংরক্ষণ নয়, বিজ্ঞাপন ট্র্যাকার বা প্রোফাইলিং নয় — অ্যানালিটিক্স শুধুমাত্র বেনামী ও সমষ্টিগত।</li>
-        <li><strong>আমরা কীভাবে ব্যবহার করি</strong> — ডিভাইস পরিচয় যাচাই ও Pro পেমেন্ট, নিষেধাজ্ঞা মেনে চলা, এবং Free/SGT/Pro বৈশিষ্ট্য প্রদান।</li>
+        <li><strong>আমরা কীভাবে ব্যবহার করি</strong> — ডিভাইস পরিচয় যাচাই ও Pro পেমেন্ট, এবং Free/SGT/Pro বৈশিষ্ট্য প্রদান।</li>
         <li><strong>শেয়ারিং</strong> — আমরা কখনই আপনার ডেটা বিক্রি করি না। সীমিত প্রকাশ কেবল ব্লকচেইন লেনদেন এবং আইনি প্রয়োজনীয়তার জন্য।</li>
         <li><strong>তৃতীয়-পক্ষের পরিষেবা</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairy সিগন্যালিং সার্ভার (শুধু সংযোগ স্থাপন — কখনও আপনার বিষয়বস্তু নয়), STUN/TURN সার্ভার, এবং ওয়েব রিসিভার।</li>
         <li><strong>সংরক্ষণ এবং নিরাপত্তা</strong> — সমস্ত ডেটা স্থানীয়ভাবে সংরক্ষিত হয়। আমরা আপনার ডেটা সংরক্ষণকারী কোনো সার্ভার পরিচালনা করি না।</li>
-        <li><strong>ভৌগোলিক সীমাবদ্ধতা</strong> — অ্যাপটি ৫৪টি অবরুদ্ধ এখতিয়ারে উপলব্ধ নয়। স্টার্টআপে এবং প্রতিটি পেমেন্টের পূর্বে অবস্থান যাচাই করা হয়।</li>
-        <li><strong>আপনার অধিকার</strong> — সেটিংসের মাধ্যমে অ্যাক্সেস, আনইনস্টল করে মুছে ফেলা, ব্যবহার বন্ধ করে অপ্ট-আউট। GDPR/CCPA সম্পূর্ণরূপে সমর্থিত।</li>
+        <li><strong>নিষেধাজ্ঞা ও রপ্তানি সম্মতি</strong> — আপনার উপর প্রযোজ্য নিষেধাজ্ঞা ও রপ্তানি-নিয়ন্ত্রণ আইন মেনে চলা আপনার দায়িত্ব। অ্যাপ আপনার অবস্থান সংগ্রহ বা যাচাই করে না।</li>
+        <li><strong>আপনার অধিকার</strong> — সমস্ত ডেটা আপনার ডিভাইসেই থাকে, আমাদের সার্ভারে কোনো অনুলিপি নেই, আনইনস্টল করে মুছে ফেলা, ব্যবহার বন্ধ করে অপ্ট-আউট। GDPR/CCPA সম্পূর্ণরূপে সমর্থিত।</li>
         <li><strong>যোগাযোগ</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>সংক্ষেপে:</strong> আমরা খুব কম ডেটা সংগ্রহ করি — মূলত পেমেন্টের জন্য আপনার পাবলিক ওয়ালেট ঠিকানা এবং নিষেধাজ্ঞা যাচাইয়ের জন্য আপনার আনুমানিক অবস্থান। বাকি সবকিছু আপনার ফোনেই থাকে। আমরা আপনাকে ট্র্যাক করি না, বিজ্ঞাপন দেখাই না এবং কখনো আপনার ডেটা বিক্রি করি না।</div>
+    <div class="summary-box"><strong>সংক্ষেপে:</strong> আমরা খুব কম ডেটা সংগ্রহ করি — মূলত পেমেন্টের জন্য আপনার পাবলিক ওয়ালেট ঠিকানা। বাকি সবকিছু আপনার ফোনেই থাকে। আমরা আপনাকে ট্র্যাক করি না, বিজ্ঞাপন দেখাই না এবং কখনো আপনার ডেটা বিক্রি করি না।</div>
 </article>
 
 <!-- ============== ROMANIAN ============== -->
@@ -489,17 +489,17 @@
     <p>Acest document rezumă modul în care FileFairy gestionează datele dumneavoastră. Pentru textul complet, consultați <a href="#en">secțiunea în limba engleză de mai sus</a>.</p>
     <ol>
         <li><strong>Introducere</strong> — Ne angajăm să vă protejăm confidențialitatea. Principii: minimizarea datelor, procesare locală mai întâi, transparență, doar analize anonime (fără profilare) și controlul vă aparține.</li>
-        <li><strong>Informații Colectate</strong> — adresa portofelului Solana (identitatea dispozitivului și plata Pro), locație aproximativă pentru sancțiuni, nivel/preferințe (doar local) și numărători de utilizare agregate și anonime (eveniment + țară/oraș aproximativ de la edge, fără IP, fără identificator). Conținutul transferat nu este niciodată colectat — merge direct între dispozitive.</li>
+        <li><strong>Informații Colectate</strong> — adresa portofelului Solana (identitatea dispozitivului și plata Pro), nivel/preferințe (doar local) și numărători de utilizare agregate și anonime (eveniment + țară/oraș aproximativ de la edge, fără IP, fără identificator). Conținutul transferat nu este niciodată colectat — merge direct între dispozitive.</li>
         <li><strong>Ce NU Colectăm</strong> — fără identificatori personali, ID-uri de dispozitiv, chei private, stocare de IP, urmăritori publicitari sau profilare — analiza este doar anonimă și agregată.</li>
-        <li><strong>Utilizare</strong> — verificarea identității dispozitivului și plata Pro, conformitatea cu sancțiunile, și acordarea funcțiilor Free/SGT/Pro.</li>
+        <li><strong>Utilizare</strong> — verificarea identității dispozitivului și plata Pro, și acordarea funcțiilor Free/SGT/Pro.</li>
         <li><strong>Partajare</strong> — Nu vă vindem niciodată datele. Divulgare limitată numai pentru tranzacții blockchain și cerințe legale.</li>
         <li><strong>Servicii ale Terților</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, serverul de semnalizare FileFairy (doar stabilirea conexiunii — niciodată conținutul dvs.), servere STUN/TURN și receptorul web.</li>
         <li><strong>Stocare și Securitate</strong> — Toate datele sunt stocate local. Nu operăm servere care vă stochează datele.</li>
-        <li><strong>Restricții Geografice</strong> — Aplicația nu este disponibilă în 54 de jurisdicții blocate. Locația este verificată la lansare și înainte de fiecare plată.</li>
-        <li><strong>Drepturile Dvs.</strong> — acces prin Setări, ștergere prin dezinstalare, renunțare prin oprirea utilizării. GDPR/CCPA pe deplin susținute.</li>
+        <li><strong>Sancțiuni și Conformitate la Export</strong> — Sunteți responsabil de respectarea legilor privind sancțiunile și controlul exporturilor care vi se aplică. Aplicația nu vă colectează și nu vă verifică locația.</li>
+        <li><strong>Drepturile Dvs.</strong> — toate datele rămân pe dispozitivul dvs., nu păstrăm o copie pe server, ștergere prin dezinstalare, renunțare prin oprirea utilizării. GDPR/CCPA pe deplin susținute.</li>
         <li><strong>Contact</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Pe scurt:</strong> Colectăm foarte puține date — în principal adresa portofelului dvs. public pentru plăți și locația aproximativă pentru verificarea sancțiunilor. Toate celelalte rămân pe telefonul dvs. Nu vă urmărim, nu afișăm reclame și nu vă vindem niciodată datele.</div>
+    <div class="summary-box"><strong>Pe scurt:</strong> Colectăm foarte puține date — în principal adresa portofelului dvs. public pentru plăți. Toate celelalte rămân pe telefonul dvs. Nu vă urmărim, nu afișăm reclame și nu vă vindem niciodată datele.</div>
 </article>
 
 <!-- ============== RUSSIAN ============== -->
@@ -509,17 +509,17 @@
     <p>Этот документ резюмирует, как FileFairy обрабатывает ваши данные. Полный текст содержится в <a href="#en">английском разделе выше</a>.</p>
     <ol>
         <li><strong>Введение</strong> — Мы защищаем вашу конфиденциальность. Принципы: минимизация данных, приоритет локальной обработки, прозрачность, только анонимная аналитика (без профилирования), и контроль остаётся у вас.</li>
-        <li><strong>Собираемая информация</strong> — адрес кошелька Solana (идентификация устройства и оплата Pro), приблизительное местоположение для санкций, уровень/настройки (только локально) и анонимные агрегированные счётчики использования (событие + приблизительная страна/город с edge, без IP, без идентификатора). Передаваемое содержимое никогда не собирается — оно идёт напрямую между устройствами.</li>
+        <li><strong>Собираемая информация</strong> — адрес кошелька Solana (идентификация устройства и оплата Pro), уровень/настройки (только локально) и анонимные агрегированные счётчики использования (событие + приблизительная страна/город с edge, без IP, без идентификатора). Передаваемое содержимое никогда не собирается — оно идёт напрямую между устройствами.</li>
         <li><strong>Что мы НЕ собираем</strong> — никаких персональных идентификаторов, ID устройств, приватных ключей, хранения IP, рекламных трекеров или профилирования — аналитика только анонимная и агрегированная.</li>
-        <li><strong>Использование</strong> — проверка идентичности устройства и оплата Pro, соблюдение санкций и предоставление функций Free/SGT/Pro.</li>
+        <li><strong>Использование</strong> — проверка идентичности устройства и оплата Pro и предоставление функций Free/SGT/Pro.</li>
         <li><strong>Передача</strong> — Мы никогда не продаём ваши данные. Ограниченное раскрытие только для блокчейн-транзакций и юридических требований.</li>
         <li><strong>Сторонние сервисы</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, сигнальный сервер FileFairy (только установка соединения — никогда ваше содержимое), серверы STUN/TURN и веб-получатель.</li>
         <li><strong>Хранение и безопасность</strong> — Все данные хранятся локально. Мы не управляем серверами, хранящими ваши данные.</li>
-        <li><strong>Географические ограничения</strong> — Приложение недоступно в 54 заблокированных юрисдикциях. Местоположение проверяется при запуске и перед каждой оплатой.</li>
-        <li><strong>Ваши права</strong> — доступ через Настройки, удаление путём деинсталляции, отказ путём прекращения использования. GDPR/CCPA полностью поддерживаются.</li>
+        <li><strong>Санкции и экспортный контроль</strong> — Вы несёте ответственность за соблюдение применимых к вам законов о санкциях и экспортном контроле. Приложение не собирает и не проверяет ваше местоположение.</li>
+        <li><strong>Ваши права</strong> — все данные остаются на вашем устройстве, у нас нет серверной копии, удаление путём деинсталляции, отказ путём прекращения использования. GDPR/CCPA полностью поддерживаются.</li>
         <li><strong>Контакты</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Кратко:</strong> Мы собираем очень мало данных — в основном ваш публичный адрес кошелька для платежей и приблизительное местоположение для проверки санкций. Всё остальное остаётся на вашем телефоне. Мы не отслеживаем вас, не показываем рекламу и никогда не продаём ваши данные.</div>
+    <div class="summary-box"><strong>Кратко:</strong> Мы собираем очень мало данных — в основном ваш публичный адрес кошелька для платежей. Всё остальное остаётся на вашем телефоне. Мы не отслеживаем вас, не показываем рекламу и никогда не продаём ваши данные.</div>
 </article>
 
 <!-- ============== SWEDISH ============== -->
@@ -529,17 +529,17 @@
     <p>Detta dokument sammanfattar hur FileFairy hanterar dina data. För hela texten, se <a href="#en">det engelska avsnittet ovan</a>.</p>
     <ol>
         <li><strong>Introduktion</strong> — Vi skyddar din integritet. Principer: dataminimering, lokalt först, transparens, endast anonym analys (ingen profilering) och du behåller kontrollen.</li>
-        <li><strong>Insamlad information</strong> — Solana-plånboksadress (enhetsidentitet och Pro-betalning), ungefärlig plats för sanktioner, nivå/inställningar (endast lokalt) och anonyma aggregerade användningsräkningar (händelse + ungefärligt land/stad från edge, ingen IP, ingen identifierare). Överfört innehåll samlas aldrig in — det går direkt mellan enheter.</li>
+        <li><strong>Insamlad information</strong> — Solana-plånboksadress (enhetsidentitet och Pro-betalning), nivå/inställningar (endast lokalt) och anonyma aggregerade användningsräkningar (händelse + ungefärligt land/stad från edge, ingen IP, ingen identifierare). Överfört innehåll samlas aldrig in — det går direkt mellan enheter.</li>
         <li><strong>Vad vi INTE samlar in</strong> — inga personliga identifierare, enhets-ID:n, privata nycklar, IP-lagring, annonsspårare eller profilering — analysen är endast anonym och aggregerad.</li>
-        <li><strong>Hur vi använder</strong> — verifiering av enhetsidentitet och Pro-betalning, sanktionsefterlevnad samt att ge Free/SGT/Pro-funktioner.</li>
+        <li><strong>Hur vi använder</strong> — verifiering av enhetsidentitet och Pro-betalning samt att ge Free/SGT/Pro-funktioner.</li>
         <li><strong>Delning</strong> — Vi säljer aldrig dina data. Begränsad utlämning endast för blockchain-transaktioner och rättsliga krav.</li>
         <li><strong>Tredjepartstjänster</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairys signalserver (endast anslutningsuppbyggnad — aldrig ditt innehåll), STUN/TURN-servrar och webbmottagaren.</li>
         <li><strong>Lagring och säkerhet</strong> — All data lagras lokalt. Vi driver inga servrar som lagrar dina data.</li>
-        <li><strong>Geografiska begränsningar</strong> — Appen är inte tillgänglig i 54 blockerade jurisdiktioner. Plats verifieras vid start och före varje betalning.</li>
-        <li><strong>Dina rättigheter</strong> — åtkomst via Inställningar, borttagning genom avinstallation, avregistrering genom att sluta använda. GDPR/CCPA fullt stödda.</li>
+        <li><strong>Sanktioner och exportefterlevnad</strong> — Du ansvarar för att följa de sanktions- och exportkontrollagar som gäller för dig. Appen samlar inte in och verifierar inte din plats.</li>
+        <li><strong>Dina rättigheter</strong> — alla data stannar på din enhet, vi har ingen serverkopia, borttagning genom avinstallation, avregistrering genom att sluta använda. GDPR/CCPA fullt stödda.</li>
         <li><strong>Kontakt</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Kort sagt:</strong> Vi samlar in väldigt lite data — främst din offentliga plånboksadress för betalningar och din ungefärliga plats för sanktionskontroll. Allt annat stannar på din telefon. Vi spårar dig inte, visar inga annonser och säljer aldrig dina data.</div>
+    <div class="summary-box"><strong>Kort sagt:</strong> Vi samlar in väldigt lite data — främst din offentliga plånboksadress för betalningar. Allt annat stannar på din telefon. Vi spårar dig inte, visar inga annonser och säljer aldrig dina data.</div>
 </article>
 
 <!-- ============== THAI ============== -->
@@ -549,17 +549,17 @@
     <p>เอกสารนี้สรุปวิธีที่ FileFairy จัดการข้อมูลของคุณ สำหรับข้อความฉบับเต็ม โปรดดู<a href="#en">ส่วนภาษาอังกฤษด้านบน</a></p>
     <ol>
         <li><strong>บทนำ</strong> — เรามุ่งมั่นปกป้องความเป็นส่วนตัวของคุณ หลักการ: เก็บข้อมูลน้อยที่สุด ประมวลผลในเครื่องก่อน โปร่งใส ใช้เฉพาะการวิเคราะห์แบบไม่ระบุตัวตน (ไม่มีการทำโปรไฟล์) และคุณเป็นผู้ควบคุม</li>
-        <li><strong>ข้อมูลที่เราเก็บ</strong> — ที่อยู่กระเป๋าเงิน Solana (ยืนยันตัวตนอุปกรณ์และการชำระ Pro) ตำแหน่งโดยประมาณเพื่อการคว่ำบาตร ระดับ/การตั้งค่า (ในเครื่องเท่านั้น) และจำนวนการใช้งานแบบรวมที่ไม่ระบุตัวตน (เหตุการณ์ + ประเทศ/เมืองโดยประมาณจาก edge ไม่มี IP ไม่มีตัวระบุ) เนื้อหาที่ถ่ายโอนจะไม่ถูกเก็บ — ส่งตรงระหว่างอุปกรณ์</li>
+        <li><strong>ข้อมูลที่เราเก็บ</strong> — ที่อยู่กระเป๋าเงิน Solana (ยืนยันตัวตนอุปกรณ์และการชำระ Pro) ระดับ/การตั้งค่า (ในเครื่องเท่านั้น) และจำนวนการใช้งานแบบรวมที่ไม่ระบุตัวตน (เหตุการณ์ + ประเทศ/เมืองโดยประมาณจาก edge ไม่มี IP ไม่มีตัวระบุ) เนื้อหาที่ถ่ายโอนจะไม่ถูกเก็บ — ส่งตรงระหว่างอุปกรณ์</li>
         <li><strong>สิ่งที่เราไม่เก็บ</strong> — ไม่มีตัวระบุส่วนบุคคล ไม่มีรหัสอุปกรณ์ ไม่มีคีย์ส่วนตัว ไม่จัดเก็บ IP ไม่มีตัวติดตามโฆษณาหรือการทำโปรไฟล์ — การวิเคราะห์เป็นแบบไม่ระบุตัวตนและแบบรวมเท่านั้น</li>
-        <li><strong>วิธีการใช้</strong> — การยืนยันตัวตนอุปกรณ์และการชำระ Pro การปฏิบัติตามมาตรการคว่ำบาตร และการให้สิทธิ์ฟีเจอร์ Free/SGT/Pro</li>
+        <li><strong>วิธีการใช้</strong> — การยืนยันตัวตนอุปกรณ์และการชำระ Pro และการให้สิทธิ์ฟีเจอร์ Free/SGT/Pro</li>
         <li><strong>การแบ่งปัน</strong> — เราไม่ขายข้อมูลของคุณ การเปิดเผยจำกัดเฉพาะธุรกรรมบล็อกเชนและข้อกำหนดทางกฎหมาย</li>
         <li><strong>บริการบุคคลที่สาม</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, เซิร์ฟเวอร์ signaling ของ FileFairy (เฉพาะการตั้งค่าการเชื่อมต่อ — ไม่ใช่เนื้อหาของคุณ), เซิร์ฟเวอร์ STUN/TURN และตัวรับบนเว็บ</li>
         <li><strong>การจัดเก็บและความปลอดภัย</strong> — ข้อมูลทั้งหมดจัดเก็บไว้ในเครื่อง เราไม่ดำเนินการเซิร์ฟเวอร์ที่จัดเก็บข้อมูลของคุณ</li>
-        <li><strong>ข้อจำกัดทางภูมิศาสตร์</strong> — แอปไม่พร้อมใช้งานใน 54 เขตอำนาจที่ถูกบล็อก ตำแหน่งจะถูกตรวจสอบเมื่อเปิดและก่อนการชำระเงินแต่ละครั้ง</li>
-        <li><strong>สิทธิของคุณ</strong> — เข้าถึงผ่านการตั้งค่า ลบโดยการถอนการติดตั้ง ออกจากระบบโดยหยุดใช้ GDPR/CCPA รองรับเต็มที่</li>
+        <li><strong>การคว่ำบาตรและการปฏิบัติตามการส่งออก</strong> — คุณมีหน้าที่ปฏิบัติตามกฎหมายการคว่ำบาตรและการควบคุมการส่งออกที่บังคับใช้กับคุณ แอปไม่เก็บหรือตรวจสอบตำแหน่งของคุณ</li>
+        <li><strong>สิทธิของคุณ</strong> — ข้อมูลทั้งหมดอยู่บนอุปกรณ์ของคุณ เราไม่มีสำเนาบนเซิร์ฟเวอร์ ลบโดยการถอนการติดตั้ง ออกจากระบบโดยหยุดใช้ GDPR/CCPA รองรับเต็มที่</li>
         <li><strong>ติดต่อ</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>โดยสรุป:</strong> เราเก็บข้อมูลน้อยมาก — ส่วนใหญ่คือที่อยู่กระเป๋าเงินสาธารณะของคุณสำหรับการชำระเงินและตำแหน่งโดยประมาณสำหรับการตรวจสอบมาตรการคว่ำบาตร ทุกอย่างอื่นยังคงอยู่ในโทรศัพท์ของคุณ เราไม่ติดตามคุณ ไม่แสดงโฆษณา และไม่ขายข้อมูลของคุณ</div>
+    <div class="summary-box"><strong>โดยสรุป:</strong> เราเก็บข้อมูลน้อยมาก — ส่วนใหญ่คือที่อยู่กระเป๋าเงินสาธารณะของคุณสำหรับการชำระเงิน ทุกอย่างอื่นยังคงอยู่ในโทรศัพท์ของคุณ เราไม่ติดตามคุณ ไม่แสดงโฆษณา และไม่ขายข้อมูลของคุณ</div>
 </article>
 
 <!-- ============== TURKISH ============== -->
@@ -569,17 +569,17 @@
     <p>Bu belge, FileFairy uygulamasının verilerinizi nasıl işlediğini özetler. Tam metin için <a href="#en">yukarıdaki İngilizce bölüme</a> bakın.</p>
     <ol>
         <li><strong>Giriş</strong> — Gizliliğinizi korumaya kararlıyız. İlkeler: veri minimizasyonu, önce yerel işleme, şeffaflık, yalnızca anonim analiz (profil oluşturma yok) ve kontrol sizde.</li>
-        <li><strong>Topladığımız Bilgiler</strong> — Solana cüzdan adresi (cihaz kimliği ve Pro ödemesi), yaptırımlar için yaklaşık konum, katman/tercihler (yalnızca yerel) ve anonim toplu kullanım sayıları (olay + edge'den yaklaşık ülke/şehir, IP yok, tanımlayıcı yok). Aktarılan içerik asla toplanmaz — doğrudan cihazlar arasında gider.</li>
+        <li><strong>Topladığımız Bilgiler</strong> — Solana cüzdan adresi (cihaz kimliği ve Pro ödemesi), katman/tercihler (yalnızca yerel) ve anonim toplu kullanım sayıları (olay + edge'den yaklaşık ülke/şehir, IP yok, tanımlayıcı yok). Aktarılan içerik asla toplanmaz — doğrudan cihazlar arasında gider.</li>
         <li><strong>Toplamadığımız Bilgiler</strong> — kişisel tanımlayıcı yok, cihaz kimliği yok, özel anahtar yok, IP depolama yok, reklam izleyici veya profil oluşturma yok — analiz yalnızca anonim ve topludur.</li>
-        <li><strong>Kullanım</strong> — cihaz kimliği doğrulama ve Pro ödemesi, yaptırım uyumu ve Free/SGT/Pro özelliklerinin verilmesi.</li>
+        <li><strong>Kullanım</strong> — cihaz kimliği doğrulama ve Pro ödemesi ve Free/SGT/Pro özelliklerinin verilmesi.</li>
         <li><strong>Paylaşım</strong> — Verilerinizi asla satmayız. Sınırlı açıklama yalnızca blockchain işlemleri ve yasal gereksinimler için.</li>
         <li><strong>Üçüncü Taraf Hizmetleri</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, FileFairy sinyalizasyon sunucusu (yalnızca bağlantı kurulumu — asla içeriğiniz), STUN/TURN sunucuları ve web alıcısı.</li>
         <li><strong>Depolama ve Güvenlik</strong> — Tüm veriler yerel olarak depolanır. Verilerinizi depolayan sunucular işletmiyoruz.</li>
-        <li><strong>Coğrafi Kısıtlamalar</strong> — Uygulama 54 engellenen yargı alanında mevcut değildir. Konum, başlatma sırasında ve her ödeme öncesinde doğrulanır.</li>
-        <li><strong>Haklarınız</strong> — Ayarlar üzerinden erişim, kaldırarak silme, kullanmayı durdurarak vazgeçme. KVKK/GDPR/CCPA tam olarak desteklenir.</li>
+        <li><strong>Yaptırımlar ve İhracat Uyumu</strong> — Size uygulanan yaptırım ve ihracat kontrol yasalarına uymaktan siz sorumlusunuz. Uygulama konumunuzu toplamaz ve doğrulamaz.</li>
+        <li><strong>Haklarınız</strong> — tüm veriler cihazınızda kalır, sunucularımızda kopyası bulunmaz, kaldırarak silme, kullanmayı durdurarak vazgeçme. KVKK/GDPR/CCPA tam olarak desteklenir.</li>
         <li><strong>İletişim</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Kısaca:</strong> Çok az veri topluyoruz — esas olarak ödemeler için genel cüzdan adresinizi ve yaptırım kontrolü için yaklaşık konumunuzu. Diğer her şey telefonunuzda kalır. Sizi takip etmiyor, reklam göstermiyor ve verilerinizi asla satmıyoruz.</div>
+    <div class="summary-box"><strong>Kısaca:</strong> Çok az veri topluyoruz — esas olarak ödemeler için genel cüzdan adresinizi. Diğer her şey telefonunuzda kalır. Sizi takip etmiyor, reklam göstermiyor ve verilerinizi asla satmıyoruz.</div>
 </article>
 
 <!-- ============== UKRAINIAN ============== -->
@@ -589,17 +589,17 @@
     <p>Цей документ підсумовує, як FileFairy обробляє ваші дані. Повний текст міститься в <a href="#en">англійському розділі вище</a>.</p>
     <ol>
         <li><strong>Вступ</strong> — Ми захищаємо вашу конфіденційність. Принципи: мінімізація даних, спершу локальна обробка, прозорість, лише анонімна аналітика (без профілювання), і контроль залишається за вами.</li>
-        <li><strong>Інформація, яку збираємо</strong> — адреса гаманця Solana (ідентифікація пристрою та оплата Pro), приблизне місцезнаходження для санкцій, рівень/налаштування (лише локально) та анонімні агреговані лічильники використання (подія + приблизна країна/місто з edge, без IP, без ідентифікатора). Переданий вміст ніколи не збирається — він іде безпосередньо між пристроями.</li>
+        <li><strong>Інформація, яку збираємо</strong> — адреса гаманця Solana (ідентифікація пристрою та оплата Pro), рівень/налаштування (лише локально) та анонімні агреговані лічильники використання (подія + приблизна країна/місто з edge, без IP, без ідентифікатора). Переданий вміст ніколи не збирається — він іде безпосередньо між пристроями.</li>
         <li><strong>Чого НЕ збираємо</strong> — жодних персональних ідентифікаторів, ID пристроїв, приватних ключів, зберігання IP, рекламних трекерів чи профілювання — аналітика лише анонімна та агрегована.</li>
-        <li><strong>Використання</strong> — перевірка ідентичності пристрою та оплата Pro, дотримання санкцій і надання функцій Free/SGT/Pro.</li>
+        <li><strong>Використання</strong> — перевірка ідентичності пристрою та оплата Pro і надання функцій Free/SGT/Pro.</li>
         <li><strong>Передача</strong> — Ми ніколи не продаємо ваші дані. Обмежене розкриття лише для блокчейн-транзакцій і юридичних вимог.</li>
         <li><strong>Сторонні служби</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, сигнальний сервер FileFairy (лише встановлення з'єднання — ніколи ваш вміст), сервери STUN/TURN та вебприймач.</li>
         <li><strong>Зберігання та безпека</strong> — Усі дані зберігаються локально. Ми не керуємо серверами, що зберігають ваші дані.</li>
-        <li><strong>Географічні обмеження</strong> — Додаток недоступний у 54 заблокованих юрисдикціях. Місцезнаходження перевіряється при запуску та перед кожним платежем.</li>
-        <li><strong>Ваші права</strong> — доступ через Налаштування, видалення видаленням, відмова припиненням використання. GDPR/CCPA повністю підтримуються.</li>
+        <li><strong>Санкції та експортний контроль</strong> — Ви відповідаєте за дотримання застосовних до вас законів про санкції та експортний контроль. Додаток не збирає і не перевіряє ваше місцезнаходження.</li>
+        <li><strong>Ваші права</strong> — усі дані залишаються на вашому пристрої, ми не маємо серверної копії, видалення видаленням, відмова припиненням використання. GDPR/CCPA повністю підтримуються.</li>
         <li><strong>Контакти</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Коротко:</strong> Ми збираємо дуже мало даних — переважно вашу публічну адресу гаманця для платежів і ваше приблизне місцезнаходження для перевірки санкцій. Усе інше залишається на вашому телефоні. Ми не відстежуємо вас, не показуємо рекламу і ніколи не продаємо ваші дані.</div>
+    <div class="summary-box"><strong>Коротко:</strong> Ми збираємо дуже мало даних — переважно вашу публічну адресу гаманця для платежів. Усе інше залишається на вашому телефоні. Ми не відстежуємо вас, не показуємо рекламу і ніколи не продаємо ваші дані.</div>
 </article>
 
 <!-- ============== URDU (RTL) ============== -->
@@ -609,17 +609,17 @@
     <p>یہ دستاویز FileFairy آپ کے ڈیٹا کو کیسے ہینڈل کرتا ہے کا خلاصہ پیش کرتی ہے۔ مکمل متن کے لئے، <a href="#en">اوپر انگریزی سیکشن</a> دیکھیں۔</p>
     <ol>
         <li><strong>تعارف</strong> — ہم آپ کی رازداری کے تحفظ کے پابند ہیں۔ اصول: ڈیٹا کم سے کم، پہلے مقامی پروسیسنگ، شفافیت، صرف گمنام تجزیات (کوئی پروفائلنگ نہیں)، اور اختیار آپ کے پاس۔</li>
-        <li><strong>جمع کی گئی معلومات</strong> — Solana والیٹ ایڈریس (آلے کی شناخت اور Pro ادائیگی)، پابندیوں کے لیے تخمینی مقام، ٹیئر/ترجیحات (صرف مقامی)، اور گمنام مجموعی استعمال کی گنتی (ایونٹ + ایج سے تخمینی ملک/شہر، کوئی IP نہیں، کوئی شناخت کنندہ نہیں)۔ منتقل شدہ مواد کبھی جمع نہیں کیا جاتا — یہ براہ راست آلات کے درمیان جاتا ہے۔</li>
+        <li><strong>جمع کی گئی معلومات</strong> — Solana والیٹ ایڈریس (آلے کی شناخت اور Pro ادائیگی)، ٹیئر/ترجیحات (صرف مقامی)، اور گمنام مجموعی استعمال کی گنتی (ایونٹ + ایج سے تخمینی ملک/شہر، کوئی IP نہیں، کوئی شناخت کنندہ نہیں)۔ منتقل شدہ مواد کبھی جمع نہیں کیا جاتا — یہ براہ راست آلات کے درمیان جاتا ہے۔</li>
         <li><strong>جو ہم نہیں جمع کرتے</strong> — کوئی ذاتی شناخت کنندہ نہیں، آلے کی ID نہیں، نجی کلید نہیں، IP اسٹوریج نہیں، اشتہاری ٹریکر یا پروفائلنگ نہیں — تجزیات صرف گمنام اور مجموعی ہیں۔</li>
-        <li><strong>استعمال</strong> — آلے کی شناخت کی تصدیق اور Pro ادائیگی، پابندیوں کی تعمیل، اور Free/SGT/Pro خصوصیات دینا۔</li>
+        <li><strong>استعمال</strong> — آلے کی شناخت کی تصدیق اور Pro ادائیگی اور Free/SGT/Pro خصوصیات دینا۔</li>
         <li><strong>اشتراک</strong> — ہم آپ کا ڈیٹا کبھی فروخت نہیں کرتے۔ محدود انکشاف صرف بلاکچین لین دین اور قانونی تقاضوں کے لئے۔</li>
         <li><strong>تیسرے فریق کی خدمات</strong> — Solana Blockchain، Mobile Wallet Adapter/Seed Vault، FileFairy سگنلنگ سرور (صرف کنکشن قائم کرنا — کبھی آپ کا مواد نہیں)، STUN/TURN سرورز، اور ویب وصول کنندہ۔</li>
         <li><strong>اسٹوریج اور سیکیورٹی</strong> — تمام ڈیٹا مقامی طور پر محفوظ ہے۔ ہم آپ کا ڈیٹا اسٹور کرنے والے سرورز نہیں چلاتے۔</li>
-        <li><strong>جغرافیائی پابندیاں</strong> — ایپ 54 بلاک شدہ دائرہ اختیارات میں دستیاب نہیں ہے۔ مقام لانچ پر اور ہر ادائیگی سے پہلے تصدیق کیا جاتا ہے۔</li>
-        <li><strong>آپ کے حقوق</strong> — ترتیبات کے ذریعے رسائی، ان انسٹال کرکے حذف، استعمال بند کرکے آپٹ آؤٹ۔ GDPR/CCPA مکمل طور پر سپورٹ شدہ۔</li>
+        <li><strong>پابندیاں اور برآمدی تعمیل</strong> — آپ پر لاگو پابندیوں اور برآمدی کنٹرول کے قوانین کی تعمیل آپ کی ذمہ داری ہے۔ ایپ آپ کے مقام کو نہ جمع کرتی ہے اور نہ تصدیق کرتی ہے۔</li>
+        <li><strong>آپ کے حقوق</strong> — تمام ڈیٹا آپ کے آلے پر رہتا ہے، ہمارے سرور پر کوئی نقل نہیں، ان انسٹال کرکے حذف، استعمال بند کرکے آپٹ آؤٹ۔ GDPR/CCPA مکمل طور پر سپورٹ شدہ۔</li>
         <li><strong>رابطہ</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>سادہ الفاظ میں:</strong> ہم بہت کم ڈیٹا جمع کرتے ہیں — بنیادی طور پر ادائیگیوں کے لئے آپ کا عوامی والیٹ ایڈریس اور پابندیاں چیک کرنے کے لئے آپ کا تخمینی مقام۔ باقی سب کچھ آپ کے فون پر ہی رہتا ہے۔ ہم آپ کو ٹریک نہیں کرتے، اشتہارات نہیں دکھاتے، اور آپ کا ڈیٹا کبھی فروخت نہیں کرتے۔</div>
+    <div class="summary-box"><strong>سادہ الفاظ میں:</strong> ہم بہت کم ڈیٹا جمع کرتے ہیں — بنیادی طور پر ادائیگیوں کے لئے آپ کا عوامی والیٹ ایڈریس۔ باقی سب کچھ آپ کے فون پر ہی رہتا ہے۔ ہم آپ کو ٹریک نہیں کرتے، اشتہارات نہیں دکھاتے، اور آپ کا ڈیٹا کبھی فروخت نہیں کرتے۔</div>
 </article>
 
 <!-- ============== VIETNAMESE ============== -->
@@ -629,17 +629,17 @@
     <p>Tài liệu này tóm tắt cách FileFairy xử lý dữ liệu của bạn. Để biết văn bản đầy đủ, hãy xem <a href="#en">phần tiếng Anh ở trên</a>.</p>
     <ol>
         <li><strong>Giới thiệu</strong> — Chúng tôi cam kết bảo vệ quyền riêng tư của bạn. Nguyên tắc: tối thiểu hóa dữ liệu, ưu tiên xử lý cục bộ, minh bạch, chỉ phân tích ẩn danh (không lập hồ sơ), và bạn giữ quyền kiểm soát.</li>
-        <li><strong>Thông tin chúng tôi thu thập</strong> — địa chỉ ví Solana (danh tính thiết bị và thanh toán Pro), vị trí gần đúng cho lệnh trừng phạt, bậc/tùy chọn (chỉ cục bộ), và số liệu sử dụng tổng hợp ẩn danh (sự kiện + quốc gia/thành phố gần đúng từ edge, không IP, không định danh). Nội dung chuyển đi không bao giờ được thu thập — nó đi trực tiếp giữa các thiết bị.</li>
+        <li><strong>Thông tin chúng tôi thu thập</strong> — địa chỉ ví Solana (danh tính thiết bị và thanh toán Pro), bậc/tùy chọn (chỉ cục bộ), và số liệu sử dụng tổng hợp ẩn danh (sự kiện + quốc gia/thành phố gần đúng từ edge, không IP, không định danh). Nội dung chuyển đi không bao giờ được thu thập — nó đi trực tiếp giữa các thiết bị.</li>
         <li><strong>Những gì chúng tôi KHÔNG thu thập</strong> — không có định danh cá nhân, ID thiết bị, khóa riêng, lưu trữ IP, trình theo dõi quảng cáo hay lập hồ sơ — phân tích chỉ là ẩn danh và tổng hợp.</li>
-        <li><strong>Cách sử dụng</strong> — xác minh danh tính thiết bị và thanh toán Pro, tuân thủ lệnh trừng phạt, và cấp các tính năng Free/SGT/Pro.</li>
+        <li><strong>Cách sử dụng</strong> — xác minh danh tính thiết bị và thanh toán Pro và cấp các tính năng Free/SGT/Pro.</li>
         <li><strong>Chia sẻ</strong> — Chúng tôi không bao giờ bán dữ liệu của bạn. Tiết lộ hạn chế chỉ cho các giao dịch blockchain và yêu cầu pháp lý.</li>
         <li><strong>Dịch vụ Bên thứ Ba</strong> — Solana Blockchain, Mobile Wallet Adapter/Seed Vault, máy chủ báo hiệu của FileFairy (chỉ thiết lập kết nối — không bao giờ là nội dung của bạn), máy chủ STUN/TURN, và trình nhận trên web.</li>
         <li><strong>Lưu trữ và Bảo mật</strong> — Tất cả dữ liệu được lưu trữ cục bộ. Chúng tôi không vận hành máy chủ lưu trữ dữ liệu của bạn.</li>
-        <li><strong>Hạn chế Địa lý</strong> — Ứng dụng không khả dụng ở 54 khu vực pháp lý bị chặn. Vị trí được xác minh khi khởi chạy và trước mỗi lần thanh toán.</li>
-        <li><strong>Quyền của bạn</strong> — truy cập qua Cài đặt, xóa bằng cách gỡ cài đặt, từ chối bằng cách ngừng sử dụng. GDPR/CCPA được hỗ trợ đầy đủ.</li>
+        <li><strong>Trừng phạt và Tuân thủ Xuất khẩu</strong> — Bạn có trách nhiệm tuân thủ các luật về trừng phạt và kiểm soát xuất khẩu áp dụng cho bạn. Ứng dụng không thu thập hoặc xác minh vị trí của bạn.</li>
+        <li><strong>Quyền của bạn</strong> — mọi dữ liệu vẫn nằm trên thiết bị của bạn, chúng tôi không lưu bản sao trên máy chủ, xóa bằng cách gỡ cài đặt, từ chối bằng cách ngừng sử dụng. GDPR/CCPA được hỗ trợ đầy đủ.</li>
         <li><strong>Liên hệ</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>Tóm lại:</strong> Chúng tôi thu thập rất ít dữ liệu — chủ yếu là địa chỉ ví công khai của bạn cho thanh toán và vị trí gần đúng để kiểm tra trừng phạt. Mọi thứ khác đều ở lại điện thoại của bạn. Chúng tôi không theo dõi bạn, không hiển thị quảng cáo và không bao giờ bán dữ liệu của bạn.</div>
+    <div class="summary-box"><strong>Tóm lại:</strong> Chúng tôi thu thập rất ít dữ liệu — chủ yếu là địa chỉ ví công khai của bạn cho thanh toán. Mọi thứ khác đều ở lại điện thoại của bạn. Chúng tôi không theo dõi bạn, không hiển thị quảng cáo và không bao giờ bán dữ liệu của bạn.</div>
 </article>
 
 <!-- ============== CHINESE SIMPLIFIED ============== -->
@@ -649,17 +649,17 @@
     <p>本文档总结了 FileFairy 如何处理您的数据。完整文本请参阅<a href="#en">上方英文部分</a>。</p>
     <ol>
         <li><strong>引言</strong> — 我们致力于保护您的隐私。原则:数据最小化、本地优先处理、透明、仅匿名分析(不进行画像),控制权始终在您手中。</li>
-        <li><strong>我们收集的信息</strong> — Solana 钱包地址(设备身份和 Pro 付款)、用于制裁的大致位置、等级/偏好(仅本地),以及匿名的汇总使用计数(事件 + 由边缘推导的大致国家/城市,无 IP,无标识符)。您传输的内容从不被收集——它在设备之间直接传输。</li>
+        <li><strong>我们收集的信息</strong> — Solana 钱包地址(设备身份和 Pro 付款)、等级/偏好(仅本地),以及匿名的汇总使用计数(事件 + 由边缘推导的大致国家/城市,无 IP,无标识符)。您传输的内容从不被收集——它在设备之间直接传输。</li>
         <li><strong>我们不收集的信息</strong> — 不收集个人标识符、设备 ID、私钥,不存储 IP,无广告追踪器或画像——分析仅为匿名的汇总数据。</li>
-        <li><strong>使用方式</strong> — 设备身份验证和 Pro 付款、制裁合规,以及授予 Free/SGT/Pro 功能。</li>
+        <li><strong>使用方式</strong> — 设备身份验证和 Pro 付款,以及授予 Free/SGT/Pro 功能。</li>
         <li><strong>共享</strong> — 我们绝不出售您的数据。仅在区块链交易和法律要求时进行有限披露。</li>
         <li><strong>第三方服务</strong> — Solana 区块链、Mobile Wallet Adapter/Seed Vault、FileFairy 信令服务器(仅建立连接——绝不涉及您的内容)、STUN/TURN 服务器,以及网页接收端。</li>
         <li><strong>存储和安全</strong> — 所有数据均存储在本地。我们不运营存储您数据的服务器。</li>
-        <li><strong>地理限制</strong> — 应用在 54 个被屏蔽的司法管辖区不可用。位置在启动时和每次支付前进行验证。</li>
-        <li><strong>您的权利</strong> — 通过设置访问、卸载删除、停用退出。完全支持 GDPR/CCPA。</li>
+        <li><strong>制裁与出口合规</strong> — 您有责任遵守适用于您的制裁和出口管制法律。应用不会收集或验证您的位置。</li>
+        <li><strong>您的权利</strong> — 所有数据均保存在您的设备上，我们的服务器没有副本、卸载删除、停用退出。完全支持 GDPR/CCPA。</li>
         <li><strong>联系方式</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>简而言之:</strong> 我们收集的数据非常少——主要是您用于支付的公共钱包地址和用于制裁检查的大致位置。其他所有信息都留在您的手机上。我们不追踪您,不显示广告,绝不出售您的数据。</div>
+    <div class="summary-box"><strong>简而言之:</strong> 我们收集的数据非常少——主要是您用于支付的公共钱包地址。其他所有信息都留在您的手机上。我们不追踪您,不显示广告,绝不出售您的数据。</div>
 </article>
 
 <!-- ============== CHINESE TRADITIONAL ============== -->
@@ -669,17 +669,17 @@
     <p>本文件總結了 FileFairy 如何處理您的資料。完整文本請參閱<a href="#en">上方英文部分</a>。</p>
     <ol>
         <li><strong>引言</strong> — 我們致力於保護您的隱私。原則:資料最小化、本機優先處理、透明、僅匿名分析(不進行剖析),控制權始終在您手中。</li>
-        <li><strong>我們收集的資訊</strong> — Solana 錢包地址(裝置身分和 Pro 付款)、用於制裁的大致位置、等級/偏好(僅本機),以及匿名的彙總使用計數(事件 + 由邊緣推導的大致國家/城市,無 IP,無識別碼)。您傳輸的內容從不被收集——它在裝置之間直接傳輸。</li>
+        <li><strong>我們收集的資訊</strong> — Solana 錢包地址(裝置身分和 Pro 付款)、等級/偏好(僅本機),以及匿名的彙總使用計數(事件 + 由邊緣推導的大致國家/城市,無 IP,無識別碼)。您傳輸的內容從不被收集——它在裝置之間直接傳輸。</li>
         <li><strong>我們不收集的資訊</strong> — 不收集個人識別碼、裝置 ID、私鑰,不儲存 IP,無廣告追蹤器或剖析——分析僅為匿名的彙總資料。</li>
-        <li><strong>使用方式</strong> — 裝置身分驗證和 Pro 付款、制裁合規,以及授予 Free/SGT/Pro 功能。</li>
+        <li><strong>使用方式</strong> — 裝置身分驗證和 Pro 付款,以及授予 Free/SGT/Pro 功能。</li>
         <li><strong>共享</strong> — 我們絕不出售您的資料。僅在區塊鏈交易和法律要求時進行有限揭露。</li>
         <li><strong>第三方服務</strong> — Solana 區塊鏈、Mobile Wallet Adapter/Seed Vault、FileFairy 信令伺服器(僅建立連線——絕不涉及您的內容)、STUN/TURN 伺服器,以及網頁接收端。</li>
         <li><strong>儲存和安全</strong> — 所有資料均儲存在本地。我們不營運儲存您資料的伺服器。</li>
-        <li><strong>地理限制</strong> — 應用程式在 54 個被封鎖的司法管轄區不可用。位置在啟動時和每次付款前進行驗證。</li>
-        <li><strong>您的權利</strong> — 透過設定存取、解除安裝刪除、停用退出。完全支援 GDPR/CCPA。</li>
+        <li><strong>制裁與出口合規</strong> — 您有責任遵守適用於您的制裁和出口管制法律。應用程式不會收集或驗證您的位置。</li>
+        <li><strong>您的權利</strong> — 所有資料均保存在您的裝置上，我們的伺服器沒有副本、解除安裝刪除、停用退出。完全支援 GDPR/CCPA。</li>
         <li><strong>聯絡方式</strong> — <a href="mailto:playtoearncrypto@protonmail.com">playtoearncrypto@protonmail.com</a></li>
     </ol>
-    <div class="summary-box"><strong>簡而言之:</strong> 我們收集的資料非常少——主要是您用於付款的公共錢包地址和用於制裁檢查的大致位置。其他所有資訊都留在您的手機上。我們不追蹤您,不顯示廣告,絕不出售您的資料。</div>
+    <div class="summary-box"><strong>簡而言之:</strong> 我們收集的資料非常少——主要是您用於付款的公共錢包地址。其他所有資訊都留在您的手機上。我們不追蹤您,不顯示廣告,絕不出售您的資料。</div>
 </article>
 
 <div class="footer">
